@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отзывы спикеров. Колесо Баланса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-deep: #033231; --teal-mid: #0A3D3B; --teal-soft: #0B4F5A;
+    --gold: #D4AF37; --gold-bright: #F4C542; --cream: #F5F0E1;
+    --bg: var(--teal-deep); --text: var(--cream); --text-soft: #DCEFEC;
+    --border: rgba(245, 240, 225, 0.16);
+    --card-bg: var(--teal-mid); --card-bg-light: #11625C; --card-bg-deep: #021C1B;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, var(--teal-soft) 0%, var(--bg) 45%, var(--teal-deep) 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: underline; text-underline-offset: 3px; color: var(--gold-bright); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 48px 16px 80px; }
+  .kicker { font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; color: var(--gold); margin-bottom: 18px; text-align: center; }
+  @keyframes shimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+  .shine {
+    background: linear-gradient(100deg, #B8872E 0%, #F4C542 18%, #FFF6D6 32%, #F4C542 46%, #D4AF37 60%, #FFF6D6 74%, #F4C542 88%, #B8872E 100%);
+    background-size: 250% auto; -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: shimmer 5s linear infinite;
+    filter: drop-shadow(0 0 14px rgba(244,197,66,0.35));
+  }
+  h1 { font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(27px, 5.6vw, 38px); line-height: 1.28; text-align: center; margin: 0 0 14px; }
+  .sub { text-align:center; color: var(--text-soft); font-size: 16px; margin: 0 0 40px; }
+  .card { background: var(--card-bg-deep); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 14px; padding: 24px 24px; margin: 18px 0; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18); }
+  .card p { font-size: 16.5px; color: var(--text); margin: 0 0 10px; }
+  .quote-attr { text-align: right; font-size: 14px; color: var(--text-soft); opacity: 0.8; margin: 0; }
+  .disclaimer { font-size: 13.5px; color: var(--text-soft); opacity: 0.75; font-style: italic; margin-top: 10px; }
+  .btn-gold {
+    display: inline-block; margin-top: 6px; padding: 14px 28px; border-radius: 999px;
+    background: linear-gradient(100deg, #B8872E, #F4C542 40%, #FFF6D6 50%, #F4C542 60%, #B8872E);
+    background-size: 250% auto; animation: shimmer 5s linear infinite;
+    color: #0A3D3B !important; font-weight: 800; text-decoration: none !important;
+    box-shadow: 0 6px 22px rgba(212,175,55,0.4);
+  }
+  .back { text-align:center; margin-top: 44px; }
+  .foot-note { text-align: center; font-size: 13px; color: var(--text-soft); opacity: 0.7; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="kicker">Колесо Баланса</div>
+<h1 class="shine">Что говорят спикеры</h1>
+<p class="sub">Настоящие слова настоящих экспертов, которые уже выступали на наших конференциях</p>
+
+<div class="card">
+  <p>«Очень лайтово получилось! Было комфортно выступать, несмотря на трудности, что "выбило" с эфира. И очень понравилось, что подписка по желанию, придут те, кому действительно интересно».</p>
+  <p class="quote-attr">Алёна Черуканова</p>
+</div>
+
+<div class="card">
+  <p>«Спасибо огромное за то, что вы собрали такое количество сильных экспертов и создали это пространство, это движение. И отдельное спасибо за поддержку во время выступлений, это очень чувствовалось и было ценно».</p>
+  <p class="quote-attr">Надежда Громова</p>
+</div>
+
+<div class="card">
+  <p>«Пришло всего два подписчика. Но! Уже есть продажа. Девушка прочитала пост-знакомство, узнала в нём свою ситуацию, написала в личку, мы созвонились, и она зашла в личное сопровождение за 150 000 рублей».</p>
+  <p class="quote-attr">Елена Мампория, спикер прошлой конференции</p>
+  <p class="disclaimer">Это не обещание такого результата, пример того, что важна не гонка за подписчиками, а точность, с которой вас представили нужной аудитории.</p>
+</div>
+
+<div class="card">
+  <p>«Мне очень понравилось, что здесь нет обязательной подписки зрителей на участников. Нет этих мнимых подписок и массовых отписок позже. Подписываются именно те люди, которым интересна тема».</p>
+  <p class="quote-attr">Елена Мампория</p>
+</div>
+
+<div class="card">
+  <p>«Спасибо за такое интересное, невероятное онлайн-мероприятие. Спасибо всем и каждому спикеру, интересно и познавательно было всех послушать. Пусть такие встречи будут регулярны!»</p>
+  <p class="quote-attr">Лариса Родина</p>
+</div>
+
+<div class="card">
+  <p>«Получилось побывать на выступлении нескольких экспертов. Все девочки выступили прекрасно, слушала с интересом, почерпнула для себя ценности».</p>
+  <p class="quote-attr">Алла Тимофеева</p>
+</div>
+
+<div class="card">
+  <p>«Выступать онлайн перед широкой аудиторией всегда немного волнительно, но благодаря организации и поддержке Анны я чувствовала себя очень комфортно. Было ощущение, что ты не остаёшься один на один с экраном и аудиторией: рядом есть человек, который поддерживает и создаёт спокойную, доброжелательную атмосферу».</p>
+  <p class="quote-attr">Наталья Павленко</p>
+</div>
+
+<div class="card">
+  <p>«Благодарю Анну и всю команду за прекрасно созданное пространство, в котором было легко и комфортно выступать. Уже второй раз выступаю и, если будет возможность, с удовольствием приму участие в новых конференциях».</p>
+  <p class="quote-attr">Алёна Черуканова</p>
+</div>
+
+<div class="card">
+  <p>«Благодарю за прекрасный проект, собравший в себя столько профессионалов, делящихся экспертным опытом в разных нишах! Новых высот и достижений!»</p>
+  <p class="quote-attr">Настя Корнилова</p>
+</div>
+
+<div class="back">
+  <a class="btn-gold" href="index.html">← Вернуться к приглашению</a>
+</div>
+
+<p class="foot-note">Анна Плаксина · Колесо Баланса</p>
+
+</div>
+</body>
+</html>

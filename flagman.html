@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выход в публичность · Колесо Баланса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { font-family: 'Manrope', sans-serif; color: #f5f0e1; background: #032026; font-synthesis: none; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: #032026; }
+body { margin: 0; min-width: 320px; background: radial-gradient(circle at 50% 0%, #4a3918 0%, #032026 42%); }
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --ink: #032026;
+  --night: #06383f;
+  --sea: #0b4f5a;
+  --teal: #1a6e73;
+  --aqua: #2f8f8c;
+  --glint: #55b8ad;
+  --gold-deep: #8a641e;
+  --gold: #d4af37;
+  --gold-light: #e4c76a;
+  --gold-glint: #f6e4a3;
+  --cream: #f5f0e1;
+  --mist: #cfe4dc;
+}
+
+.site-shell { overflow: hidden; background: var(--ink); }
+.topbar { position: fixed; z-index: 20; top: 0; left: 0; right: 0; height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 4vw; border-bottom: 1px solid transparent; transition: .3s ease; }
+.topbar.is-scrolled { background: linear-gradient(90deg, rgba(3,32,38,.97), rgba(14,90,104,.92), rgba(3,32,38,.97)); border-color: rgba(228,199,106,.25); backdrop-filter: blur(18px); }
+.brand { display: flex; align-items: center; gap: 11px; letter-spacing: .2em; color: var(--gold-light); font-size: 11px; }
+.brand b, .brand small { display: block; font-weight: 700; }
+.brand small { font-size: 8px; letter-spacing: .38em; margin-top: 4px; color: var(--cream); opacity: .7; }
+.brand-wheel { font-size: 27px; line-height: 1; color: var(--gold-glint); text-shadow: 0 0 18px rgba(246,228,163,.6); }
+.topnav { display: flex; gap: 27px; color: rgba(245,240,225,.63); font-size: 11px; letter-spacing: .1em; }
+.topnav a { position: relative; transition: .2s ease; }
+.topnav a:hover, .topnav a.active { color: var(--gold-glint); }
+.topnav a.active:after { content: ''; position: absolute; left: 0; right: 0; bottom: -11px; height: 1px; background: var(--gold-light); box-shadow: 0 0 9px var(--gold); }
+.top-cta { font-size: 10px; letter-spacing: .1em; color: var(--gold-glint); border: 1px solid rgba(228,199,106,.5); padding: 12px 16px; transition: .25s ease; }
+.top-cta:hover { background: rgba(212,175,55,.13); border-color: var(--gold-glint); }
+.top-cta span { margin-left: 9px; font-size: 15px; }
+
+section { position: relative; isolation: isolate; }
+section:after { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; opacity: .62; background-image: radial-gradient(circle at 7% 19%, rgba(246,228,163,.9) 0 1px, transparent 2px), radial-gradient(circle at 83% 16%, rgba(246,228,163,.78) 0 1.5px, transparent 3px), radial-gradient(circle at 63% 71%, rgba(159,235,220,.55) 0 1px, transparent 2px), radial-gradient(circle at 91% 82%, rgba(246,228,163,.7) 0 1px, transparent 2.5px), radial-gradient(circle at 28% 88%, rgba(246,228,163,.5) 0 1px, transparent 2px); background-size: 430px 390px, 520px 470px, 360px 430px, 610px 540px, 470px 520px; mix-blend-mode: screen; animation: sparkleDrift 12s ease-in-out infinite alternate; }
+section > * { position: relative; z-index: 1; }
+
+.section-wrap { width: min(1160px, calc(100% - 10vw)); margin: 0 auto; position: relative; z-index: 2; }
+.section-dark { background: radial-gradient(circle at 72% 38%, rgba(26,110,115,.32), transparent 33%), linear-gradient(135deg, #032026, #06383f 62%, #032026); }
+.section-deep { background: linear-gradient(120deg, #032026, #06383f 52%, #032026); }
+.section-teal-1 { background: radial-gradient(circle at 12% 8%, rgba(140,226,211,.28), transparent 30%), linear-gradient(135deg, #0b4f5a 0%, #0e5a68 42%, #1a6e73 73%, #06383f 100%); }
+.section-teal-2 { background: radial-gradient(circle at 82% 16%, rgba(132,224,210,.3), transparent 28%), linear-gradient(120deg, #06383f 0%, #0b4f5a 35%, #1a6e73 68%, #0e5a68 100%); }
+.section-teal-3 { background: radial-gradient(circle at 50% 0%, rgba(154,235,220,.3), transparent 30%), linear-gradient(145deg, #1a6e73 0%, #0e5a68 35%, #0b4f5a 68%, #06383f 100%); }
+.section-mid { background: radial-gradient(circle at 50% 0%, rgba(122,216,203,.26), transparent 33%), linear-gradient(140deg, #0e5a68 0%, #0b4f5a 27%, #06383f 68%, #1a6e73 100%); }
+.section-gold { background: radial-gradient(circle at 76% 18%, rgba(158,235,220,.32), transparent 26%), linear-gradient(125deg, #0e5a68 0%, #0b4f5a 34%, #1a6e73 62%, #0e5a68 100%); }
+.section-dark:before, .section-deep:before, .section-teal-1:before, .section-teal-2:before, .section-teal-3:before, .section-mid:before, .section-gold:before { content: ''; position: absolute; inset: 0; opacity: .22; pointer-events: none; background-image: radial-gradient(rgba(246,228,163,.36) .6px, transparent .8px); background-size: 22px 22px; mask-image: linear-gradient(135deg, rgba(0,0,0,.7), transparent 68%); }
+
+.hero { min-height: 900px; padding: 150px 7vw 70px; display: grid; grid-template-columns: minmax(320px,.83fr) minmax(420px,1.17fr); align-items: center; gap: 4vw; }
+.hero-glow { position: absolute; width: 60vw; height: 60vw; right: -16vw; top: 7%; border-radius: 50%; background: radial-gradient(circle, rgba(85,184,173,.2), transparent 66%); filter: blur(10px); }
+.hero-copy { z-index: 2; padding-left: 4vw; max-width: 590px; }
+.section-kicker { color: var(--gold-light); text-shadow: 0 0 13px rgba(246,228,163,.42); letter-spacing: .24em; font-size: 10px; font-weight: 700; display: flex; align-items: center; gap: 9px; text-transform: uppercase; }
+.gold-mark { color: var(--gold-glint); font-size: 16px; text-shadow: 0 0 10px rgba(246,228,163,.72); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+h1 { margin-top: 27px; font-size: clamp(75px, 9vw, 140px); line-height: .79; letter-spacing: -.045em; font-weight: 600; color: var(--gold-glint); text-shadow: 0 3px 26px rgba(0,0,0,.28); }
+h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-light); background: linear-gradient(105deg, var(--gold-light), var(--gold-glint), #fff0ad, var(--gold-light)); background-size: 240% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: goldShimmer 7s ease-in-out infinite; }
+.hero-lead { margin-top: 39px; font-size: 20px; line-height: 1.45; max-width: 470px; color: var(--cream); }
+.hero-note { margin-top: 17px; font-size: 12px; line-height: 1.6; color: var(--mist); max-width: 380px; }
+.gold-button, .dark-button { display: inline-flex; align-items: center; gap: 30px; margin-top: 35px; padding: 16px 21px; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; transition: .25s ease; cursor: pointer; border: none; }
+.gold-button { color: var(--ink); background: linear-gradient(115deg, var(--gold), var(--gold-glint), var(--gold)); box-shadow: 0 10px 34px rgba(212,175,55,.17); }
+.gold-button:hover, .dark-button:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(212,175,55,.3); }
+.gold-button span, .dark-button span { font-size: 20px; line-height: .5; }
+.hero-art { position: relative; align-self: stretch; min-height: 690px; display: flex; justify-content: center; align-items: center; }
+.hero-art:after { content: ''; position: absolute; inset: 10% 2% 1%; border: 1px solid rgba(228,199,106,.25); border-radius: 50% 50% 0 0; transform: rotate(-5deg); pointer-events: none; }
+.hero-art img { width: min(100%, 570px); height: 720px; object-fit: cover; object-position: center 52%; filter: saturate(1.05) contrast(1.02); mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 90%, transparent 100%); }
+.hero-orbit { position: absolute; border: 1px solid rgba(246,228,163,.62); border-radius: 50%; pointer-events: none; }
+.orbit-one { width: 530px; height: 240px; transform: rotate(-21deg); }
+.orbit-two { width: 420px; height: 600px; transform: rotate(26deg); opacity: .45; }
+.hero-art-label { position: absolute; right: 2%; bottom: 15%; color: var(--gold-light); display: flex; gap: 10px; align-items: center; font-size: 9px; letter-spacing: .16em; line-height: 1.5; }
+.hero-art-label span { font-family: 'Cormorant Garamond'; font-size: 32px; color: var(--gold-glint); }
+.hero-bottom { position: absolute; bottom: 32px; left: 7vw; right: 7vw; display: flex; justify-content: space-between; color: rgba(245,240,225,.45); font-size: 9px; letter-spacing: .25em; }
+
+.intro { padding: 128px 0 0; border-top: 2px solid rgba(246,228,163,.78); border-bottom: 1px solid rgba(246,228,163,.46); }
+.intro-grid { display: grid; grid-template-columns: .88fr 1.12fr; gap: 9vw; align-items: end; padding: 48px; border: 2px solid rgba(246,228,163,.72); box-shadow: inset 0 0 0 1px rgba(212,175,55,.28), 0 0 26px rgba(246,228,163,.12), 0 22px 60px rgba(0,0,0,.18); }
+h2 { color: var(--cream); font-size: clamp(56px, 6.5vw, 96px); line-height: .86; letter-spacing: -.04em; font-weight: 600; }
+.intro-title h2 { margin-top: 28px; }
+.intro-text { border-left: 1px solid var(--gold-light); padding: 6px 0 5px 30px; color: var(--cream); font-size: 17px; line-height: 1.65; max-width: 555px; }
+.intro-text p + p { margin-top: 24px; color: var(--mist); }
+.question-strip { width: min(1160px, calc(100% - 10vw)); margin: 112px auto 0; border-top: 1px solid rgba(246,228,163,.5); display: grid; grid-template-columns: repeat(3,1fr); }
+.question-strip div { padding: 25px 24px 46px 0; color: var(--gold-glint); font-family: 'Cormorant Garamond'; font-size: 22px; border-right: 1px solid rgba(246,228,163,.24); }
+.question-strip div + div { padding-left: 24px; }
+
+.manifesto { padding: 140px 0; border-top: 1px solid rgba(246,228,163,.44); border-bottom: 2px solid rgba(246,228,163,.7); }
+.manifesto-wrap { display: grid; grid-template-columns: 1fr 270px; gap: 7vw; align-items: center; padding: 48px; border: 3px double rgba(246,228,163,.78); box-shadow: inset 0 0 0 1px rgba(212,175,55,.35), 0 0 34px rgba(246,228,163,.14), 0 22px 70px rgba(0,0,0,.22); }
+.manifesto-copy h2 { margin-top: 28px; }
+.manifesto-copy p { margin-top: 35px; max-width: 630px; font-size: 18px; line-height: 1.65; color: var(--mist); }
+.chain { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; color: var(--gold-light); font-family: 'Cormorant Garamond'; font-size: 21px; }
+.chain i { color: var(--gold-glint); font-style: normal; }
+.manifesto-stat { border: 3px solid rgba(246,228,163,.82); box-shadow: inset 0 0 0 1px rgba(212,175,55,.25), 0 16px 50px rgba(0,0,0,.22); padding: 30px; min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; background: rgba(3,32,38,.22); }
+.manifesto-stat b { color: var(--gold-glint); font: 70px 'Cormorant Garamond'; font-weight: 600; }
+.manifesto-stat span { color: var(--cream); line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; font-size: 10px; }
+
+.visual-break, .positioning, .stage { padding: 128px 0; border-top: 1px solid rgba(246,228,163,.5); border-bottom: 1px solid rgba(246,228,163,.5); }
+.visual-grid { display: grid; grid-template-columns: minmax(310px,.94fr) 1.06fr; gap: 9vw; align-items: center; padding: 42px; border: 1px solid rgba(246,228,163,.72); box-shadow: inset 0 0 0 1px rgba(212,175,55,.25), 0 22px 65px rgba(0,0,0,.2); }
+.visual-grid.reverse { grid-template-columns: 1.06fr minmax(310px,.94fr); border-width: 2px; }
+.image-panel { position: relative; min-height: 610px; overflow: hidden; border: 3px double rgba(246,228,163,.78); background: #032026; box-shadow: 0 24px 80px rgba(0,0,0,.2); }
+.image-panel:before { content: ''; position: absolute; inset: 13px; z-index: 2; border: 1px solid rgba(246,228,163,.3); pointer-events: none; }
+.image-panel img { width: 100%; height: 100%; min-height: 610px; display: block; object-fit: cover; opacity: .95; }
+.image-caption { position: absolute; z-index: 3; bottom: 19px; left: 27px; right: 27px; display: flex; align-items: center; gap: 14px; color: var(--gold-glint); letter-spacing: .2em; font-size: 9px; }
+.image-caption i { height: 1px; flex: 1; background: linear-gradient(90deg, var(--gold), transparent); }
+.visual-copy h2 { margin-top: 28px; }
+.visual-copy p { margin-top: 30px; max-width: 500px; color: var(--mist); font-size: 16px; line-height: 1.7; }
+.visual-copy p + p { margin-top: 18px; }
+.gold-rule { height: 1px; width: 150px; margin-top: 35px; background: linear-gradient(90deg, var(--gold-glint), transparent); }
+.accent-text { color: var(--gold-glint) !important; font-family: 'Cormorant Garamond'; font-size: 24px !important; line-height: 1.1 !important; }
+.mini-list { margin-top: 37px; display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { padding: 9px 13px; border: 1px solid rgba(228,199,106,.52); color: var(--gold-light); font-size: 10px; letter-spacing: .08em; }
+
+.package { padding: 125px 0 140px; border-top: 2px solid rgba(246,228,163,.72); border-bottom: 1px solid rgba(246,228,163,.48); }
+.center-title { text-align: center; margin-top: 27px; }
+.center-sub { max-width: 570px; margin: 28px auto 0; text-align: center; color: var(--mist); line-height: 1.6; font-size: 15px; }
+.package-grid { margin-top: 75px; display: grid; grid-template-columns: repeat(4,1fr); border: 3px double rgba(246,228,163,.78); box-shadow: 0 18px 55px rgba(0,0,0,.2); }
+.feature-card { padding: 26px 22px 30px 0; min-height: 260px; border-right: 1px solid rgba(246,228,163,.42); border-top: 2px solid rgba(246,228,163,.7); border-bottom: 1px solid rgba(246,228,163,.25); }
+.feature-card + .feature-card { padding-left: 22px; }
+.feature-card:last-child { border-right: 0; }
+.feature-number { font: 27px 'Cormorant Garamond'; font-weight: 600; color: var(--gold); text-shadow: 0 0 12px rgba(212,175,55,.5); }
+.feature-card h3 { margin-top: 30px; font-size: 28px; line-height: .98; color: var(--cream); }
+.feature-card p { margin-top: 22px; color: var(--mist); font-size: 12px; line-height: 1.65; }
+
+.stage { padding-top: 145px; padding-bottom: 145px; }
+.stage-callout { margin-top: 43px; padding: 22px 23px; border: 2px solid var(--gold-light); border-left-width: 6px; box-shadow: inset 0 0 0 1px rgba(246,228,163,.22); display: flex; flex-direction: column; gap: 4px; }
+.stage-callout b { color: var(--gold-glint); font: 39px 'Cormorant Garamond'; }
+.stage-callout span { color: var(--mist); font-size: 11px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
+
+.after { padding: 126px 0 140px; }
+.after .center-title { text-align: left; }
+.after-layout { margin-top: 75px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 7vw; align-items: center; }
+.after-copy p { max-width: 550px; color: var(--mist); line-height: 1.7; font-size: 16px; }
+.after-copy p + p { margin-top: 18px; }
+.video-count { margin-top: 42px; display: flex; align-items: center; gap: 12px; color: var(--gold-glint); }
+.video-count strong { font: 83px 'Cormorant Garamond'; line-height: .7; }
+.video-count span { font: 24px 'Cormorant Garamond'; color: var(--cream); }
+.video-count small { margin-left: 12px; color: var(--cream); font-size: 10px; line-height: 1.35; letter-spacing: .12em; text-transform: uppercase; }
+.after-orbit { min-height: 420px; position: relative; display: grid; place-items: center; }
+.orbit-ring { position: absolute; border: 1px solid rgba(246,228,163,.65); border-radius: 50%; }
+.ring-a { width: 390px; height: 190px; transform: rotate(26deg); }
+.ring-b { width: 250px; height: 390px; transform: rotate(-29deg); opacity: .5; }
+.orbit-core { width: 138px; height: 138px; display: grid; place-items: center; border: 1px solid var(--gold-glint); border-radius: 50%; color: var(--gold-glint); font-size: 42px; box-shadow: 0 0 55px rgba(246,228,163,.28), inset 0 0 40px rgba(246,228,163,.12); }
+
+.result-panel { padding: 128px 0 140px; border-top: 2px solid rgba(246,228,163,.76); border-bottom: 2px solid rgba(246,228,163,.76); }
+.result-panel h2 { margin-top: 29px; }
+.result-grid { margin-top: 75px; display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; background: linear-gradient(135deg, #fff0ad 0%, #d4af37 28%, #8a641e 56%, #f6e4a3 83%, #a77a20 100%); border: 4px solid #e4c76a; box-shadow: 0 0 0 2px rgba(246,228,163,.3), 0 0 35px rgba(246,228,163,.18), 0 22px 75px rgba(0,0,0,.3); animation: frameGlow 6s ease-in-out infinite; }
+.result-grid div { min-height: 155px; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg, rgba(6,56,63,.98), rgba(3,32,38,.96)); border: 1px solid rgba(246,228,163,.35); transition: .25s ease; }
+.result-grid div:hover { background: linear-gradient(145deg, rgba(154,117,41,.8), rgba(6,56,63,.96)); transform: translateY(-2px); }
+.result-grid span { color: var(--gold); font: 30px 'Cormorant Garamond'; font-weight: 600; text-shadow: 0 0 14px rgba(212,175,55,.5); }
+.result-grid b { color: var(--cream); font: 24px 'Cormorant Garamond'; line-height: 1.05; font-weight: 600; text-shadow: 0 1px 16px rgba(0,0,0,.22); }
+blockquote { margin: 70px 0 0; padding: 29px 0 29px 30px; border-left: 2px solid var(--gold-glint); color: var(--gold-glint); font: 31px 'Cormorant Garamond'; line-height: 1.08; max-width: 750px; }
+
+.week-section { padding: 120px 0 137px; border-top: 2px solid rgba(159,235,220,.58); border-bottom: 2px solid rgba(159,235,220,.58); background: radial-gradient(circle at 15% 20%, rgba(101,198,186,.18), transparent 29%), linear-gradient(145deg, #06383f, #0b4f5a 50%, #06383f); }
+.weeks { margin-top: 70px; display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+.weeks > div { min-height: 255px; padding: 23px 21px 25px; border: 1px solid rgba(159,235,220,.52); border-top: 3px solid var(--gold-light); background: linear-gradient(155deg, rgba(26,110,115,.7), rgba(3,32,38,.74)); box-shadow: inset 0 0 0 1px rgba(246,228,163,.1), 0 16px 40px rgba(0,0,0,.18); transition: .25s ease; }
+.weeks > div:hover { border-color: var(--gold-glint); transform: translateY(-4px); background: linear-gradient(155deg, rgba(47,143,140,.72), rgba(3,32,38,.82)); }
+.weeks span { color: var(--gold); font: 30px 'Cormorant Garamond'; font-weight: 600; text-shadow: 0 0 10px rgba(212,175,55,.45); }
+.weeks h3 { margin-top: 22px; color: var(--cream); font-size: 26px; line-height: 1; }
+.weeks p { margin-top: 22px; color: var(--mist); font-size: 12px; line-height: 1.62; }
+
+.truth { padding: 128px 0; border-top: 2px solid rgba(246,228,163,.72); border-bottom: 1px solid rgba(246,228,163,.48); }
+.truth-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 9vw; padding: 48px; border: 3px double rgba(246,228,163,.78); box-shadow: inset 0 0 0 1px rgba(212,175,55,.3), 0 22px 70px rgba(0,0,0,.22); }
+.truth h2 { margin-top: 29px; }
+.truth-copy { color: var(--mist); font-size: 15px; line-height: 1.7; }
+.truth-copy p + p { margin-top: 22px; }
+.boundary { margin-top: 28px; padding: 24px; border: 3px double rgba(246,228,163,.82); box-shadow: inset 0 0 0 1px rgba(212,175,55,.28), 0 14px 45px rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 7px; }
+.boundary b { color: var(--gold-glint); font: 27px 'Cormorant Garamond'; }
+.boundary span { color: var(--cream); font-size: 12px; line-height: 1.5; }
+
+.price-section { padding: 0; min-height: 760px; display: grid; align-items: center; border-top: 2px solid rgba(159,235,220,.56); border-bottom: 2px solid rgba(159,235,220,.56); }
+.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; padding: 42px 48px; border: 3px double rgba(246,228,163,.82); box-shadow: inset 0 0 0 1px rgba(212,175,55,.35), 0 22px 70px rgba(0,0,0,.24); }
+.price-copy { padding: 100px 0; }
+.price-copy h2 { margin-top: 29px; font-size: clamp(66px, 7vw, 105px); }
+.price-desc { max-width: 535px; margin-top: 35px; color: var(--cream); line-height: 1.65; font-size: 15px; }
+.price-desc + .price-desc { margin-top: 16px; color: var(--mist); font-size: 13px; }
+.price-value { margin-top: 41px; display: flex; align-items: baseline; gap: 14px; color: var(--gold-glint); }
+.price-value span { font: 100px 'Cormorant Garamond'; font-weight: 600; line-height: .7; letter-spacing: -.04em; background: linear-gradient(110deg, #8a641e 0%, #f6e4a3 22%, #d4af37 43%, #fff0ad 59%, #a77a20 82%, #f6e4a3 100%); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 26px rgba(246,228,163,.17); animation: goldShimmer 5s ease-in-out infinite; }
+.price-value small { color: var(--cream); font-size: 13px; letter-spacing: .1em; }
+.price-note { margin-top: 25px; color: var(--mist); font-size: 12px; line-height: 1.55; max-width: 340px; }
+.price-note b { color: var(--gold-glint); }
+.price-note + .price-note { margin-top: 10px; }
+.dark-button { color: var(--ink); background: var(--gold-glint); }
+.price-art { position: relative; min-height: 720px; display: grid; place-items: center; border-left: 1px solid rgba(246,228,163,.44); }
+.price-art img { width: 100%; max-width: 590px; height: 720px; object-fit: cover; object-position: center; mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%); }
+.price-ring { position: absolute; width: 490px; height: 490px; border: 1px solid rgba(246,228,163,.7); border-radius: 50%; transform: rotate(18deg); }
+
+.why, .next { padding: 128px 0; border-top: 2px solid rgba(246,228,163,.72); border-bottom: 1px solid rgba(246,228,163,.48); }
+.why-grid, .next-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 9vw; padding: 48px; border: 2px solid rgba(246,228,163,.72); box-shadow: inset 0 0 0 1px rgba(212,175,55,.28), 0 22px 60px rgba(0,0,0,.18); }
+.why h2, .next h2 { margin-top: 28px; }
+.why-copy, .next-copy { color: var(--cream); font-size: 15px; line-height: 1.7; max-width: 610px; }
+.why-copy p + p, .next-copy p + p { margin-top: 23px; color: var(--mist); }
+
+.final-cta { min-height: 720px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 85px 8vw; gap: 7vw; border-top: 3px double rgba(246,228,163,.8); }
+.final-art { height: 570px; position: relative; overflow: hidden; border: 3px double rgba(246,228,163,.78); box-shadow: 0 20px 70px rgba(0,0,0,.25); }
+.final-art img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.final-copy { max-width: 560px; }
+.final-copy h2 { margin-top: 29px; font-size: clamp(60px, 6.7vw, 95px); }
+.final-copy p { margin-top: 34px; color: var(--mist); line-height: 1.7; font-size: 16px; }
+.final-copy .gold-button { margin-top: 39px; }
+.final-copy .gold-button span { font-size: 18px; }
+.final-copy small { display: block; margin-top: 62px; color: var(--gold-light); letter-spacing: .15em; font-size: 10px; text-transform: uppercase; }
+@keyframes sparkleDrift { 0% { transform: translate3d(0,0,0); opacity: .34; } 50% { opacity: .72; } 100% { transform: translate3d(0,-14px,0); opacity: .48; } }
+@keyframes frameGlow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.08); } }
+@keyframes goldShimmer { 0%, 100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+.footer { padding: 23px 6vw; display: flex; justify-content: space-between; color: rgba(245,240,225,.43); background: #02191e; border-top: 1px solid rgba(228,199,106,.23); font-size: 9px; letter-spacing: .22em; }
+
+@media (max-width: 900px) {
+  :root { --mist: #e8f5f0; --gold-glint: #fbeec0; }
+  .section-kicker { text-shadow: 0 0 12px rgba(212,175,55,.65); }
+  .topbar { padding: 0 20px; }
+  .topnav { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: auto; padding: 130px 7vw 40px; }
+  .hero-copy { padding-left: 0; }
+  .hero-art { min-height: 590px; margin-top: -20px; }
+  .hero-art img { height: 620px; }
+  .hero-bottom { position: relative; left: 0; right: 0; bottom: auto; margin-top: -5px; }
+  .intro-grid, .manifesto-wrap, .visual-grid, .visual-grid.reverse, .after-layout, .truth-grid, .price-grid, .why-grid, .next-grid, .final-cta { grid-template-columns: 1fr; }
+  .intro-grid, .visual-grid, .visual-grid.reverse { gap: 45px; padding: 28px; }
+  .question-strip { grid-template-columns: 1fr; margin-top: 72px; }
+  .question-strip div, .question-strip div + div { padding: 19px 0; border-right: 0; border-bottom: 1px solid rgba(246,228,163,.22); }
+  .manifesto-stat { max-width: 270px; }
+  .package-grid { grid-template-columns: repeat(2,1fr); }
+  .feature-card:nth-child(2n) { border-right: 0; }
+  .after .center-title { text-align: left; }
+  .price-art { min-height: 520px; order: -1; border-left: 0; border-bottom: 1px solid rgba(246,228,163,.44); }
+  .price-art img { height: 530px; }
+  .final-cta { padding: 70px 7vw; }
+  .final-art { height: 450px; }
+}
+@media (max-width: 560px) {
+  .top-cta { padding: 10px 11px; font-size: 8px; }
+  .brand { font-size: 9px; }
+  h1 { font-size: 66px; }
+  h2 { font-size: 55px; }
+  .hero-lead { font-size: 17px; }
+  .hero-art { min-height: 450px; }
+  .hero-art img { height: 480px; }
+  .orbit-one { width: 340px; height: 170px; }
+  .orbit-two { width: 300px; height: 440px; }
+  .hero-art-label { right: 0; bottom: 9%; }
+  .hero-bottom { font-size: 7px; letter-spacing: .12em; }
+  .intro, .manifesto, .visual-break, .positioning, .stage, .package, .after, .result-panel, .week-section, .truth, .why, .next { padding-top: 84px; padding-bottom: 90px; }
+  .manifesto-wrap, .truth-grid, .why-grid, .next-grid, .price-grid { padding: 28px; }
+  .image-panel, .image-panel img { min-height: 470px; }
+  .package-grid, .result-grid, .weeks { grid-template-columns: 1fr; }
+  .feature-card, .feature-card + .feature-card { border-right: 0; padding-left: 0; }
+  .feature-card + .feature-card { border-top: 1px solid rgba(246,228,163,.24); }
+  .result-grid { gap: 0; }
+  .result-grid div { min-height: 125px; }
+  .weeks { gap: 29px; }
+  .price-copy { padding: 70px 0 20px; }
+  .price-value span { font-size: 76px; }
+  .price-art { min-height: 430px; }
+  .price-art img { height: 450px; }
+  .price-ring { width: 340px; height: 340px; }
+  .final-art { height: 350px; }
+  .footer { flex-direction: column; gap: 8px; }
+}
+
+/* крупнее и читабельнее: правка 2026-10-17 */
+.hero-note{font-size:16px;line-height:1.6}
+.hero-lead{font-size:20px;line-height:1.55}
+.feature-card p,.weeks p,.boundary span{font-size:15.5px;line-height:1.65}
+.visual-copy p,.intro-text p,.manifesto-copy p,.after-copy p,.next-copy p,.rules-copy p,.truth-copy p,.why-copy p,.final-copy p{font-size:17.5px;line-height:1.7}
+.center-sub{font-size:17.5px;line-height:1.65}
+.tariff-desc,.tariff-list li{font-size:16.5px;line-height:1.6}
+.price-note-row,.price-note{font-size:16.5px;line-height:1.7}
+.price-desc{font-size:17.5px;line-height:1.65}
+.review-card p{font-size:16.5px;line-height:1.65}
+.result-grid b,.question-strip div{font-size:inherit}
+@media (max-width:760px){
+  .hero-note{font-size:15.5px}
+  .feature-card p,.weeks p,.boundary span,.tariff-desc,.tariff-list li,.price-note-row,.price-note,.review-card p{font-size:15.5px}
+  .visual-copy p,.intro-text p,.manifesto-copy p,.after-copy p,.next-copy p,.rules-copy p,.truth-copy p,.why-copy p,.final-copy p,.center-sub,.price-desc{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+<div class="site-shell">
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#start"><span class="brand-wheel">◈</span><span><b>КОЛЕСО</b><small>БАЛАНСА</small></span></a>
+  <nav class="topnav">
+    <a href="#start">Начало</a><a href="#route">Маршрут</a><a href="#result">Результат</a><a href="#price">Условия</a>
+  </nav>
+  <a class="top-cta" href="https://t.me/m/VXb5bFuIOTFi" target="_blank" rel="noreferrer">Написать мне <span>↗</span></a>
+</header>
+
+<main>
+
+<section id="start" class="hero section-dark">
+  <div class="hero-glow"></div>
+  <div class="hero-copy">
+    <div class="section-kicker"><span class="gold-mark">✦</span>ЛИЧНОЕ СОПРОВОЖДЕНИЕ · 30 ДНЕЙ</div>
+    <h1>Выход<br><em>в публичность</em></h1>
+    <p class="hero-lead">За 30 дней: понятная фраза о себе, оформленный канал и выступление перед новой аудиторией. Без ежедневных постов. Без технических навыков. Без сборки всего в одиночку.</p>
+    <p class="hero-note">Вы в личном сопровождении, один на один. На поток 3 места. Выступление на площадке «Колеса Баланса» — не у себя перед «своими же» подписчиками.</p>
+    <a class="gold-button" href="#price">Посмотреть формат <span>↓</span></a>
+  </div>
+  <div class="hero-art">
+    <img src="flagman-images/cover-abstract.jpg" alt="Абстрактный кристальный образ эксперта">
+    <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    <div class="hero-art-label"><span>01</span><b>THE PUBLIC<br>IDENTITY</b></div>
+  </div>
+  <div class="hero-bottom"><span>КОЛЕСО БАЛАНСА</span><span>ЛИЧНОЕ ПРОДЮСИРОВАНИЕ</span><span>2026</span></div>
+</section>
+
+<section class="intro section-teal-1">
+  <div class="section-wrap intro-grid">
+    <div class="intro-title"><div class="section-kicker"><span class="gold-mark">✦</span>НАЧАЛО МАРШРУТА</div><h2>Вы хорошо<br><em>знаете своё дело.</em></h2></div>
+    <div class="intro-text">
+      <p><b style="color:var(--gold-glint)">Это предложение для вас, если</b> вы эксперт и хотите начать выступать, но стесняетесь эфира, не знаете, как о себе сказать, и некуда вести человека после интереса — или уже выступаете, но вас мало зовут, образ размыт, канал не работает на заявки.</p>
+      <p>Есть опыт, практика, результаты клиентов. Или вы только набираете силу в деле, но уже хотите, чтобы вас находили. Когда нужно рассказать о себе, оформить канал или выйти к новым людям, всё становится сложнее: сложно «считать», кто вы, чем помогаете и с каким запросом к вам писать.</p>
+    </div>
+  </div>
+  <div class="question-strip">
+    <div>С чего начать рассказ о себе?</div>
+    <div>Как объяснить, чем вы отличаетесь от других специалистов?</div>
+    <div>Куда вести человека, который заинтересовался вами?</div>
+  </div>
+</section>
+
+<section class="manifesto section-deep" id="route">
+  <div class="section-wrap manifesto-wrap">
+    <div class="manifesto-copy">
+      <div class="section-kicker"><span class="gold-mark">✦</span>ТОЧКА ПЕРЕХОДА</div>
+      <h2>Способ: выход<br><em>раньше подписчиков</em></h2>
+      <p>За 30 дней — от «не умею рассказать о себе» до образа, который легко понять, запомнить и найти. Сначала собираем, кто вы. Потом оформляем канал. Параллельно готовим выступление. Затем — конференция на площадке «Колеса Баланса». Аудитория не обязана «вырасти» заранее.</p>
+      <div class="chain"><span>Кто вы</span><i>·</i><span>Кому помогаете</span><i>·</i><span>С каким запросом приходят</span><i>·</i><span>Почему вам доверять</span><i>·</i><span>Как с вами связаться</span></div>
+    </div>
+    <div class="manifesto-stat"><b>30</b><span>дней: фраза, канал<br>и выход на эфир</span></div>
+  </div>
+</section>
+
+<section class="visual-break section-teal-2">
+  <div class="section-wrap visual-grid">
+    <div class="image-panel"><img src="flagman-images/expertise-crystal.jpg" alt="Кристальная сфера со слоями опыта"><div class="image-caption"><span>РАСКРЫВАЕМ ГЛУБИНУ</span><i></i></div></div>
+    <div class="visual-copy">
+      <div class="section-kicker"><span class="gold-mark">✦</span>ЭТАП 01</div>
+      <h2>Распаковка<br><em>экспертности</em></h2>
+      <p>На личной встрече мы разбираем ваш профессиональный путь, опыт, образование и сильные стороны, личную историю, реальные запросы клиентов, результаты, методы и подход.</p>
+      <p>Находим темы, в которых вы сильны, и то, что отличает вас. Четыре вопроса: с чем приходят, какой вопрос задают чаще всего, что вы делаете иначе, какая живая деталь запоминается. Из ответов собираем тексты вашим голосом. Первые тексты — на 5-й рабочий день. До двух кругов правок.</p>
+      <div class="gold-rule"></div>
+      <p class="accent-text">Основа вашего публичного образа.<br>Регалии остаются на втором плане.</p>
+    </div>
+  </div>
+</section>
+
+<section class="positioning section-mid">
+  <div class="section-wrap visual-grid reverse">
+    <div class="visual-copy">
+      <div class="section-kicker"><span class="gold-mark">✦</span>ЭТАП 02</div>
+      <h2>Позиционирование<br><em>и главное сообщение</em></h2>
+      <p>Мы формулируем: кто вы, кому помогаете, с какими ситуациями к вам приходят, какой результат вы помогаете получить, чем отличается ваш подход и почему человеку стоит обратиться именно к вам.</p>
+      <p>Также создаём короткие фразы и хуки для постов, видео, выступлений и личных сообщений. Вместо длинного перечисления регалий у вас появляется ясный ответ на вопрос: «Кто вы и почему мне стоит вас слушать?»</p>
+      <div class="mini-list"><span class="pill">Кто вы</span><span class="pill">Кому помогаете</span><span class="pill">Ваш подход</span><span class="pill">Главный вопрос</span></div>
+    </div>
+    <div class="image-panel"><img src="flagman-images/positioning-prism.jpg" alt="Призма, собирающая свет в один луч"><div class="image-caption"><span>СОБИРАЕМ ЯСНОСТЬ</span><i></i></div></div>
+  </div>
+</section>
+
+<section class="package section-teal-3">
+  <div class="section-wrap">
+    <div class="section-kicker"><span class="gold-mark">✦</span>ЭТАП 03</div>
+    <h2 class="center-title">Собираем<br><em>публичный образ</em></h2>
+    <p class="center-sub">Каждый материал работает на одну задачу: чтобы новый человек сразу понял, кто вы, чем можете помочь и какой следующий шаг сделать.</p>
+    <div class="package-grid">
+      <div class="feature-card"><div class="feature-number">01</div><h3>Тексты о вас</h3><p>Текст-знакомство, текст для закреплённого поста, описание канала, короткое представление для личных сообщений, текст для визитки, продающее описание основной услуги и варианты призыва к действию.</p></div>
+      <div class="feature-card"><div class="feature-number">02</div><h3>Визуальная упаковка</h3><p>Фирменная визитка, три экспертных слайда в стиле «Колеса Баланса» и 10 картинок к 10 постам для канала.</p></div>
+      <div class="feature-card"><div class="feature-number">03</div><h3>Основной канал</h3><p>Шапка и описание, закреплённый пост, рекомендации по структуре, первые публикации и понятный призыв подписаться, написать или записаться.</p></div>
+      <div class="feature-card"><div class="feature-number">04</div><h3>Основное предложение</h3><p>Один главный продукт или формат работы: для кого он, с какой проблемой приходят, что происходит в работе и как записаться.</p></div>
+      <div class="feature-card"><div class="feature-number">05</div><h3>Система обращений</h3><p>План, как рассказать о себе личным контактам, готовые шаблоны сообщений и сценарий перехода от знакомства к записи.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="stage section-deep">
+  <div class="section-wrap visual-grid">
+    <div class="image-panel"><img src="flagman-images/portal-stage.jpg" alt="Золотой портал к сцене"><div class="image-caption"><span>ПЕРЕХОД В ПУБЛИЧНОСТЬ</span><i></i></div></div>
+    <div class="visual-copy">
+      <div class="section-kicker"><span class="gold-mark">✦</span>ЭТАП 04</div>
+      <h2>Выводим вас<br><em>к аудитории</em></h2>
+      <p>Выбираем тему, которая показывает вашу компетентность и отвечает на реальный запрос аудитории. Готовим сильное начало, структуру, примеры, истории, практическую пользу, переход к вашему продукту и финальный призыв.</p>
+      <p>Сценарий строится так, чтобы он хорошо звучал вживую и мог быть нарезан на короткие видео. Перед эфиром проходим один личный прогон на 60 минут с разбором.</p>
+      <div class="stage-callout"><b>30 минут</b><span>на площадке «Колеса Баланса» — уже внутри. Отдельно место «Премиум» стоит 15 000 ₽</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="after section-teal-1" id="result">
+  <div class="section-wrap">
+    <div class="section-kicker"><span class="gold-mark">✦</span>ЭТАП 05</div>
+    <h2 class="center-title">Продлеваем жизнь<br><em>вашему выступлению</em></h2>
+    <div class="after-layout">
+      <div class="after-copy">
+        <p>После конференции из вашего выступления создаются от 6 до 8 коротких видео для вашего канала, социальных сетей и площадок «Колеса Баланса».</p>
+        <p>Одно выступление продолжает работать на вас несколько недель подряд.</p>
+        <div class="video-count"><strong>06</strong><span>до</span><strong>08</strong><small>коротких видео<br>из одного выступления</small></div>
+      </div>
+      <div class="after-orbit"><div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div><div class="orbit-core">✦</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="result-panel section-mid">
+  <div class="section-wrap">
+    <div class="section-kicker"><span class="gold-mark">✦</span>ЧТО ОСТАЁТСЯ С ВАМИ</div>
+    <h2>После месяца у вас<br><em>есть основа.</em></h2>
+    <div class="result-grid">
+      <div><span>01</span><b>Представление:<br>текст и визитка</b></div>
+      <div><span>02</span><b>Новые точки<br>контакта</b></div>
+      <div><span>03</span><b>Возможные<br>обращения</b></div>
+      <div><span>04</span><b>Запись в клубе<br>без срока</b></div>
+      <div><span>05</span><b>Упакованный<br>продукт</b></div>
+      <div><span>06</span><b>План действий<br>на 30 дней</b></div>
+    </div>
+    <blockquote>Главный сдвиг: эксперта, которого сложно было понять, теперь легче запомнить и найти.</blockquote>
+    <div class="truth-copy" style="margin-top:48px;max-width:820px">
+      <p style="color:var(--gold-glint);font-family:'Cormorant Garamond';font-size:24px;margin-bottom:18px">Живые реакции экспертов</p>
+      <p>«Какая красота… и как ты это всё так быстро сделала?!» — Юлия Бернацкая</p>
+      <p style="margin-top:12px">«Все заголовки цепляющие» — Лариса Конова</p>
+      <p style="margin-top:12px">«Красиво!!! Неужели это про меня?!» — Олег</p>
+      <p style="margin-top:12px">«Всё отлично, можем спускать» — Владлена Васикова · «Всё хорошо, можно так оставить» — Людмила Грядун</p>
+    </div>
+  </div>
+</section>
+
+<section class="week-section">
+  <div class="section-wrap">
+    <div class="section-kicker"><span class="gold-mark">✦</span>МАРШРУТ НА 30 ДНЕЙ</div>
+    <h2 class="center-title">Четыре недели.<br><em>Одна система.</em></h2>
+    <div class="weeks">
+      <div><span>01</span><h3>Распаковка<br>и позиционирование</h3><p>Личная встреча, поиск главной идеи, определение аудитории, выбор продукта и согласование смыслов. Здесь же помогаем собрать черновик текста самого выступления: ведём почти за руку, от первой фразы до финального вывода.</p></div>
+      <div><span>02</span><h3>Тексты<br>и визуал</h3><p>Текст-знакомство, визитка, три слайда, оформление канала, 10 постов и 10 картинок, чтобы канал не стоял пустым.</p></div>
+      <div><span>03</span><h3>Выступление<br>и продвижение</h3><p>Тема и сценарий, конференция, публикации до и во время эфира, размещение записи после.</p></div>
+      <div><span>04</span><h3>Видео<br>и стратегия</h3><p>От 6 до 8 коротких видео, разбор первых реакций, рекомендации по контенту и план на следующие 30 дней.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="package section-teal-3" id="stack">
+  <div class="section-wrap">
+    <div class="section-kicker"><span class="gold-mark">✦</span>ЧТО ВХОДИТ</div>
+    <h2 class="center-title">Четыре большие части<br><em>и семь бонусов</em></h2>
+    <p class="center-sub">Ниже указано, сколько каждая часть стоила бы отдельно. Это ориентировочные оценки, прайса у нас нет.</p>
+    <div class="package-grid">
+      <div class="feature-card"><div class="feature-number">01</div><h3>Распаковка и тексты о вас</h3><p>Фраза о себе, текст о вас, пост-знакомство, закреплённый пост, описание канала и основной услуги. Личная встреча 60–90 минут, первые тексты на 5-й рабочий день. <b>Отдельно: 25 000 ₽</b></p></div>
+      <div class="feature-card"><div class="feature-number">02</div><h3>Оформление канала и визуал</h3><p>Шапка, закреплённый пост, визитка, три слайда для выступления и 10 картинок к постам. Вы утверждаете всё до публикации. <b>Отдельно: 30 000 ₽</b></p></div>
+      <div class="feature-card"><div class="feature-number">03</div><h3>Контент на месяц под ключ</h3><p>10 постов и 10 картинок: каждый пост отвечает на вопрос клиентов и ведёт к основной услуге. Вы утверждаете и публикуете. <b>Отдельно: 35 000 ₽</b></p></div>
+      <div class="feature-card"><div class="feature-number">04</div><h3>Выступление на конференции и запись</h3><p>Место на конференции «Колеса Баланса», анонсы, запись, публикация и размещение в клубе. <b>Отдельно: 15 000 ₽</b></p></div>
+      <div class="feature-card"><div class="feature-number">+1</div><h3>Набор шаблонов эксперта</h3><p>Заготовки историй, ответов на частые вопросы и писем-напоминаний, подогнанные под ваш голос. <b>12 000 ₽</b></p></div>
+      <div class="feature-card"><div class="feature-number">+2</div><h3>«Было и стало» и чеклист «35 ошибок упаковки»</h3><p>Ваш пример «было и стало» и список, по которому можно проверить свои тексты. <b>6 000 ₽</b></p></div>
+      <div class="feature-card"><div class="feature-number">+3</div><h3>Сценарий выступления и прогон</h3><p>Тема, начало, структура, примеры и 60 минут личного прогона с разбором. <b>15 000 ₽</b></p></div>
+      <div class="feature-card"><div class="feature-number">+4</div><h3>6–8 коротких видео из записи</h3><p>Готовые файлы с субтитрами и подписями: выступление работает ещё несколько недель. <b>20 000 ₽</b></p></div>
+      <div class="feature-card"><div class="feature-number">+5</div><h3>План на 30 дней и разбор реакций</h3><p>Документ и разбор: какие реакции были и какой шаг следующий. <b>12 000 ₽</b></p></div>
+      <div class="feature-card"><div class="feature-number">+6</div><h3>3 месяца в клубе «Центр Ресурсов»</h3><p>Ваша карточка эксперта и доступ к записям. Клуб для подписчиков стоит 999 ₽ в месяц. <b>2 997 ₽</b></p></div>
+      <div class="feature-card"><div class="feature-number">+7</div><h3>Личный чат сопровождения на 30 дней</h3><p>Ответы по ходу работы, один на один, в рабочие часы. <b>15 000 ₽</b></p></div>
+    </div>
+    <p class="center-sub" style="margin-top:28px">Четыре большие части стоят отдельно 105 000 ₽, бонусы 82 997 ₽, всего <b>187 997 ₽</b>. Вы платите 60 000 ₽.</p>
+  </div>
+</section>
+
+<section class="truth section-deep">
+  <div class="section-wrap truth-grid">
+    <div><div class="section-kicker"><span class="gold-mark">✦</span>ЧЕСТНЫЕ УСЛОВИЯ</div><h2>Сильная упаковка<br><em>без громких обещаний.</em></h2></div>
+    <div class="truth-copy">
+      <p>Мы не обещаем конкретный доход, количество подписчиков, клиентов или продаж. Результат зависит от темы, продукта, вашей активности и реакции аудитории.</p>
+      <p>Мы обещаем то, что зависит от нашей работы: личное сопровождение, понятное позиционирование, готовые тексты, визуальные материалы, оформление канала, сценарий, выступление, продвижение, запись, короткие видео и рекомендации по дальнейшим действиям.</p>
+      <div class="boundary"><b>В стоимость входит</b><span>Одно направление, один канал, один продукт, одно выступление. Сайт, несколько соцсетей, платная реклама, несколько продуктов — отдельно. Мы не ведём за вас десять каналов и все соцсети: контент на месяц под ключ, публикуете вы.</span></div>
+      <div class="boundary"><b>От вас</b><span>Одна встреча 60–90 минут, утверждение материалов (до двух кругов правок), выход в эфир 30 минут и публикация готовых постов. Остальное делаем мы и присылаем на одобрение.</span></div>
+      <div class="boundary"><b>Гарантия «Выход состоится». Полный возврат</b><span>7 дней после первой встречи: если формат не ваш — возвращаем 100% оплаты, без вычетов.</span></div>
+      <div class="boundary"><b>Гарантия. Выход по нашей вине</b><span>Если вы шли по шагам, а тексты, оформление канала, сценарий или выступление не состоялись по нашей вине: дорабатываем бесплатно, пока выход не пройдёт. Если и тогда нет — полный возврат оплаченного. Условия в договоре до оплаты. Доход и заявки не гарантируем.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="price-section section-gold" id="price">
+  <div class="section-wrap price-grid">
+    <div class="price-copy">
+      <div class="section-kicker"><span class="gold-mark">✦</span>ФЛАГМАНСКИЙ ФОРМАТ</div>
+      <h2>Выход<br><em>в публичность</em></h2>
+      <p class="price-desc">Личное продюсерское сопровождение, в котором всё собрано в одну систему: распаковка, позиционирование, тексты, визуальный образ, канал, продукт, выступление, продвижение и контент после эфира.</p>
+      <p class="price-desc">Отдельно копирайтер, дизайнер и специалист по продвижению обойдутся дороже и не всегда будут работать как единая команда. Здесь всё собрано в одних руках.</p>
+      <div class="price-value"><span>60 000</span><small>рублей за 30 дней</small></div>
+      <p class="price-note">Выступление на площадке «Колеса Баланса» уже внутри: отдельно место стоит <b>15 000 ₽</b>.</p>
+      <p class="price-note"><b>Оплата частями:</b> 30 000 ₽ при старте и 30 000 ₽ после второй недели — вторая часть только когда тексты и оформление канала уже у вас.</p>
+      <p class="price-note">На поток <b>3 места</b>. Каждый участник — в индивидуальном сопровождении. Ближайшая конференция для эфира: <b>23 декабря</b>, «Год в балансе», если успеваете по подготовке. Окно выбора даты эфира — до 6 месяцев с оплаты.</p>
+      
+      <a class="dark-button" href="https://t.me/m/VXb5bFuIOTFi" target="_blank" rel="noreferrer">Обсудить участие <span>↗</span></a>
+    </div>
+    <div class="price-art"><div class="price-ring"></div><img src="flagman-images/complete-system.jpg" alt="Собранная золотая система с центральным кристаллом"></div>
+  </div>
+</section>
+
+<section class="next section-teal-2">
+  <div class="section-wrap next-grid">
+    <div><div class="section-kicker"><span class="gold-mark">✦</span>ЧТО ДАЛЬШЕ</div><h2>После месяца<br><em>можно продолжить</em></h2></div>
+    <div class="next-copy">
+      <p>После первого месяца можно продолжить работу отдельно: новое выступление, дальнейшее продвижение, регулярное ведение канала, новые продукты, работа с воронкой обращений или развитие личного бренда.</p>
+      <p>Первый месяц создаёт основу. Дальше мы решаем, какую часть системы нужно усиливать.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why section-mid">
+  <div class="section-wrap why-grid">
+    <div><div class="section-kicker"><span class="gold-mark">✦</span>ПОЧЕМУ МЫ</div><h2>Не отдельный пост.<br><em>Цельный образ.</em></h2></div>
+    <div class="why-copy">
+      <p>Индивидуальное сопровождение в этом флагмане — с <b>Анной Плаксиной</b>.</p>
+      <p>Анна — продюсер, основатель «Колеса Баланса», автор книг «Тело без возраста» и «Мышление, которое тебя держит». Школа продюсирования Николая Картози. Наставничество у Макса Удода, Чингиза Асадзаде, Макса Белоусова и Ирины Соколовой. Трёхкратный лауреат премии «Женщина года» (журналы «Статус» и «Марьяж»).</p>
+      <p>Мы сами проводим конференции, собираем экспертов и делаем тексты, визитки, слайды и визуал. Держим один смысл: эксперта можно понять, запомнить и найти.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta section-dark">
+  <div class="final-art"><img src="flagman-images/complete-system.jpg" alt="Золотая система и кристалл"></div>
+  <div class="final-copy">
+    <div class="section-kicker"><span class="gold-mark">✦</span>СЛЕДУЮЩИЙ ШАГ</div>
+    <h2>Соберите свой<br><em>публичный образ.</em></h2>
+    <p>«Выход в публичность» помогает сделать так, чтобы вас поняли, запомнили и смогли найти тогда, когда им понадобится именно ваша помощь.</p>
+    <a class="gold-button" href="https://t.me/m/VXb5bFuIOTFi" target="_blank" rel="noreferrer">Написать мне <span>↗</span></a>
+    <small>Анна Плаксина, продюсер · Колесо Баланса</small>
+  </div>
+</section>
+
+</main>
+<footer class="footer"><span>КОЛЕСО БАЛАНСА</span><span>ЛИЧНОЕ ПРОДЮСИРОВАНИЕ</span><span>© 2026</span></footer>
+</div>
+
+<script>
+  var topbar = document.getElementById('topbar');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 40) topbar.classList.add('is-scrolled');
+    else topbar.classList.remove('is-scrolled');
+  }, { passive: true });
+
+  var links = document.querySelectorAll('.topnav a');
+  var sections = ['start','route','result','price'].map(function(id){ return document.getElementById(id); });
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id); });
+      }
+    });
+  }, { rootMargin: '-25% 0px -65% 0px' });
+  sections.forEach(function(s){ if (s) observer.observe(s); });
+</script>
+</body>
+</html>

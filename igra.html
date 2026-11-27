@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Насколько вы в ресурсе</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+  /* Концепт: карусель-викторина, одна мысль на слайд, шесть вопросов собирают колесо.
+     Палитра и шрифты взяты с существующих страниц «Колеса Баланса». */
+  :root{
+    --bg:#033231; --bg-deep:#022624; --surface:#0A3D3B; --raised:#0B4F5A;
+    --gold:#D4AF37; --gold-bright:#F4C542; --teal:#00CED1;
+    --cream:#F5F0E1; --cream-dim:rgba(245,240,225,.72); --cream-faint:rgba(245,240,225,.46);
+    --line:rgba(212,175,55,.30); --line-soft:rgba(245,240,225,.14);
+    --display:'Fraunces',Georgia,'Times New Roman',serif;
+    --body:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(0,206,209,.10), transparent 60%),
+      radial-gradient(700px 600px at -10% 20%, rgba(212,175,55,.08), transparent 55%),
+      var(--bg);
+    color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.5;
+    padding-left:max(16px, env(safe-area-inset-left, 0px));
+    padding-right:max(16px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p{margin:0}
+  h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;line-height:1.16}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:8px}
+
+  .app{max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding-block:10px 12px;gap:10px}
+
+  /* верхняя панель */
+  .top{display:flex;align-items:center;gap:12px;min-height:44px}
+  .mini{flex:none}
+  .brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+  .count{margin-left:auto;font-size:13px;color:var(--cream-faint);font-variant-numeric:tabular-nums}
+
+  /* карусель */
+  .view{flex:1;min-height:0;overflow:hidden;position:relative;border-radius:22px}
+  .track{display:flex;height:100%;transition:transform .45s cubic-bezier(.22,.8,.3,1);touch-action:pan-y}
+  .slide{flex:0 0 100%;min-width:0;height:100%;padding:4px;display:flex}
+  .card{
+    flex:1;min-width:0;border:1px solid var(--line);border-radius:22px;
+    background:linear-gradient(170deg,var(--surface),var(--bg-deep) 85%);
+    padding:clamp(20px,5vw,32px);display:flex;flex-direction:column;gap:18px;overflow:auto;
+  }
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+  .big{font-size:clamp(28px,7.4vw,40px)}
+  .q{font-size:clamp(22px,5.6vw,30px)}
+  .lede{color:var(--cream-dim);font-size:16.5px;max-width:42ch}
+  .spacer{flex:1}
+
+  /* варианты ответа */
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    text-align:left;background:rgba(2,38,36,.55);border:1px solid var(--line-soft);border-radius:14px;
+    padding:15px 16px;font-size:16px;line-height:1.4;color:var(--cream);transition:border-color .2s, background .2s, transform .15s;
+  }
+  .opt:hover{border-color:var(--line)}
+  .opt:active{transform:scale(.99)}
+  .opt[aria-pressed="true"]{border-color:var(--gold-bright);background:rgba(11,79,90,.7)}
+
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:0;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--bg-deep);
+    font-weight:800;font-size:16px;padding:15px 24px;border-radius:12px;
+    box-shadow:0 14px 30px -12px rgba(212,175,55,.5);
+  }
+  .ghost{
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    background:transparent;border:1px solid var(--line);color:var(--cream);font-weight:700;font-size:15px;
+    padding:13px 20px;border-radius:12px;
+  }
+  .row{display:flex;flex-wrap:wrap;gap:10px}
+
+  /* колесо на результате */
+  .wheelwrap{display:flex;justify-content:center}
+  .wheelwrap svg{width:min(100%,min(300px,34vh));height:auto;display:block;overflow:visible}
+  .rock{transform-origin:50% 50%;animation:rock 2.6s ease-in-out infinite}
+  .rock.calm{animation:none}
+  @keyframes rock{0%,100%{transform:rotate(calc(var(--amp,3deg) * -1))}50%{transform:rotate(var(--amp,3deg))}}
+  .verdict{font-family:var(--display);font-size:clamp(20px,5.2vw,26px);line-height:1.22;text-wrap:balance}
+  .verdict em{font-style:normal;color:var(--gold-bright)}
+  .small{font-size:13.5px;color:var(--cream-faint);line-height:1.5}
+
+  .practice{
+    border-left:3px solid var(--gold);padding:6px 0 6px 16px;font-size:18px;line-height:1.5;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12.5px;letter-spacing:.04em;border:1px solid var(--line-soft);color:var(--cream-dim);padding:5px 12px;border-radius:999px}
+  .tag.on{border-color:var(--gold-bright);color:var(--gold-bright)}
+
+  /* нижняя навигация */
+  .nav{display:flex;align-items:center;gap:12px;min-height:48px}
+  .arrow{
+    width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg-deep);
+    display:flex;align-items:center;justify-content:center;flex:none;transition:opacity .2s;
+  }
+  .arrow[disabled]{opacity:.28;cursor:default}
+  .dots{flex:1;display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--line-soft);transition:background .2s,width .2s}
+  .dot.on{background:var(--gold-bright);width:22px;border-radius:99px}
+  .dot.done{background:var(--gold)}
+  .hint{text-align:center;font-size:13px;color:var(--cream-faint);min-height:18px}
+
+  @media (prefers-reduced-motion:reduce){
+    .track{transition:none}.rock{animation:none}
+  }
+</style>
+
+<style>:root{--bg:#033231} html,body{background:#033231}</style>
+</head><body>
+<div class="app">
+  <div class="top">
+    <svg class="mini" id="mini" width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="Колесо из шести секторов, заполняется по мере ответов"></svg>
+    <div class="brand">Колесо Баланса</div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="view" id="view" aria-live="polite">
+    <div class="track" id="track"></div>
+  </div>
+
+  <div class="hint" id="hint"></div>
+  <div class="nav">
+    <button class="arrow" id="prev" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 4.5L7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <button class="arrow" id="next" aria-label="Дальше"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5L13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SECTORS = ["Тело","Дело","Энергия","Отношения","Окружение","Красота"];
+  var QUESTIONS = [
+    {s:0,q:"Как вы просыпаетесь по утрам?",o:["Бодро, чувствую, что выспалась","Нормально, но не сразу","Тяжело, как будто и не спала"]},
+    {s:1,q:"Что вы чувствуете, когда думаете о своём деле или работе?",o:["Интерес и ощущение роста","Идёт, но без искры","Тянет по привычке, сил на это уходит много"]},
+    {s:2,q:"К вечеру остаются ли силы на себя?",o:["Да, и мне хватает","Иногда, не каждый день","Почти никогда"]},
+    {s:3,q:"Когда вам нужна поддержка, к кому вы идёте?",o:["Есть люди, к которым могу обратиться","Есть, но я редко прошу","Чаще справляюсь одна"]},
+    {s:4,q:"Как вы чувствуете себя среди людей, с которыми проводите больше всего времени?",o:["Тепло и спокойно","По-разному, от дня зависит","Устаю рядом с ними"]},
+    {s:5,q:"Что вы чувствуете, когда замечаете своё отражение?",o:["Мне нравится то, что я вижу","По-разному, от дня зависит","Стараюсь не смотреть"]}
+  ];
+  var PRACTICE = [
+    {t:"Дыхание животом, 1 минута",p:"Положите ладонь на живот. Сделайте медленный вдох, чтобы ладонь поднялась, и длинный спокойный выдох. Пять раз. Так дышит младенец, и телу этого достаточно, чтобы получить сигнал: можно расслабиться.",n:""},
+    {t:"Пять минут на одно дело",p:"Выберите дело, которое вы откладываете. Поставьте таймер на пять минут и сделайте только начало. Когда таймер зазвонит, можно остановиться. Но мозг устроен так, что начатое тянет за собой: как правило, после звонка вы продолжаете и доводите дело до конца. Самое трудное было начать.",n:""},
+    {t:"Пауза у холодильника",p:"В следующий раз перед тем, как открыть холодильник, остановитесь на несколько секунд. Назовите своё состояние одним словом: усталость, скука, тревога, раздражение, одиночество, голод или желание сделать паузу. Если голод, нужна еда. Запомните хорошую поговорку: если вы голодны, съешьте огурец. Если огурец не хочется, значит, вы не голодны. Если накопилось напряжение, может помочь движение. Если хочется остановиться, сделайте паузу без дополнительных задач.",n:""},
+    {t:"Одна строка без повода",p:"Выберите человека, рядом с которым вам спокойно и хорошо. Напишите ему одну строку без повода и без просьбы: «Это я. Вспомнила о тебе. Как ты?» Ничего объяснять и ждать ответа не нужно. Вы сделали первый шаг, и это уже много. Отношения строятся именно так: кто-то делает первый шаг. Пусть это будете вы.",n:""},
+    {t:"Запахи, которые успокаивают",p:"Запишите в заметках три запаха, рядом с которыми вам спокойно: чай, дерево, чистое бельё, любимый крем, свежий воздух. Рядом отметьте, где можно почувствовать каждый из них сегодня. В трудный день возьмите один из них: откройте, поднесите к носу, вдохните и дайте себе минуту. Заметьте, что изменилось. Обстановка осталась прежней, а ваше отношение к окружающему миру стало другим.",n:""},
+    {t:"Холодные ложки, 3 минуты",p:"Заранее положите две чайные ложки в холодильник. Затем проводите ими по коже плавными скольжениями, без нажима. Лоб: от межбровья к вискам. Скулы: от крыльев носа по скуловой кости к ушам. Челюсть: от подбородка по контуру к мочкам ушей, затем вниз по боковой поверхности шеи. Если кожа чувствительная или есть заболевания кожи, сначала посоветуйтесь с врачом.",n:"Из бонуса программы «Живи Красиво»."}
+  ];
+  var LINKS = {
+    tg:"https://t.me/+bNmc9aRZZ-4yZTMy",
+    max:"https://max.ru/join/6J01tIU0XmdkO3RpoCOZng4ZWJrKCbFHuQe8MW4YHp8",
+    vk:"https://vk.ru/club240021998"
+  };
+
+  var answers = [null,null,null,null,null,null];
+  var cur = 0;
+  var slides = [];
+  var track = document.getElementById('track');
+  var dotsEl = document.getElementById('dots');
+  var prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+  var hint = document.getElementById('hint'), countEl = document.getElementById('count');
+  var TOTAL = 1 + QUESTIONS.length + 3;   // обложка, 6 вопросов, колесо, практика, дальше
+  var RESULT = 1 + QUESTIONS.length;
+
+  function el(tag, cls, html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+
+  /* ---- мини-колесо вверху ---- */
+  function arc(cx,cy,r0,r1,a0,a1){
+    function pt(r,a){return (cx+r*Math.cos(a)).toFixed(2)+","+(cy+r*Math.sin(a)).toFixed(2);}
+    return "M"+pt(r0,a0)+" L"+pt(r1,a0)+" A"+r1+","+r1+" 0 0 1 "+pt(r1,a1)+" L"+pt(r0,a1)+" A"+r0+","+r0+" 0 0 0 "+pt(r0,a0)+" Z";
+  }
+  function drawMini(){
+    var g='';
+    for(var i=0;i<6;i++){
+      var a0=(i/6)*Math.PI*2-Math.PI/2+0.04, a1=((i+1)/6)*Math.PI*2-Math.PI/2-0.04;
+      var on = answers[i]!==null;
+      g+='<path d="'+arc(17,17,6,16,a0,a1)+'" fill="'+(on?'#F4C542':'#022624')+'" stroke="#D4AF37" stroke-opacity="'+(on?1:.5)+'" stroke-width=".8"/>';
+    }
+    document.getElementById('mini').innerHTML=g;
+  }
+
+  /* кнопки каналов: везде три (Telegram, Max, ВК); для ссылки с #rutube порядок ВК, Max, Telegram (решение Анны 30.10) */
+  function buttons(){
+    var h=''; try{ h=(location.hash||'').replace('#',''); }catch(e){}
+    var all={tg:['Telegram',LINKS.tg],max:['Max',LINKS.max],vk:['ВКонтакте',LINKS.vk]};
+    var order = h==='rutube' ? ['vk','max','tg'] : ['tg','max','vk'];
+    return order.map(function(k,idx){
+      return '<a class="'+(idx===0?'cta':'ghost')+'" href="'+all[k][1]+'" target="_blank" rel="noopener">'+all[k][0]+'</a>';
+    }).join('');
+  }
+
+  /* ---- слайды ---- */
+  function build(){
+    // обложка
+    var c0=el('div','card');
+    c0.innerHTML =
+      '<div class="eyebrow">Игра на 2 минуты</div>'+
+      '<h1 class="big">Насколько вы в ресурсе?</h1>'+
+      '<p class="lede">Шесть сфер жизни: Тело, Дело, Энергия, Отношения, Окружение, Красота. Шесть коротких вопросов. В конце вы увидите своё колесо, узнаете свой уровень ресурса и сферу, из которой уходят силы.</p>'+
+      '<div class="tags">'+SECTORS.map(function(s){return '<span class="tag">'+s+'</span>';}).join('')+'</div>'+
+      '<div class="spacer"></div>'+
+      '<button class="cta" id="start">Начать <span aria-hidden="true">→</span></button>'+
+      '<p class="small">Это игра, а не диагноз. Ответы нигде не сохраняются.</p>';
+    slides.push(c0);
+
+    // вопросы
+    QUESTIONS.forEach(function(item,qi){
+      var c=el('div','card');
+      var o='<div class="opts">'+item.o.map(function(t,oi){return '<button class="opt" data-q="'+qi+'" data-v="'+(3-oi)+'" aria-pressed="false">'+esc(t)+'</button>';}).join('')+'</div>';
+      c.innerHTML='<div class="eyebrow">Сфера «'+SECTORS[item.s]+'» · вопрос '+(qi+1)+' из 6</div><h2 class="q">'+esc(item.q)+'</h2><div class="spacer"></div>'+o;
+      slides.push(c);
+    });
+
+    // результат (заполняется при показе)
+    var cr=el('div','card'); cr.id='resultCard'; slides.push(cr);
+    // практика
+    var cp=el('div','card'); cp.id='practiceCard'; slides.push(cp);
+    // дальше
+    var cn=el('div','card');
+    cn.innerHTML =
+      '<div class="eyebrow">Что дальше</div>'+
+      '<h2 class="big">Колесо можно чинить по шагу в неделю</h2>'+
+      '<p class="lede">В наших каналах идёт неделя «Колесо за 7 дней»: каждый день одна практика на 5 минут, по одной на каждую сферу, а на седьмой день вы проходите игру ещё раз и сравниваете результат. Выберите, где вам удобнее.</p>'+
+      '<div class="spacer"></div>'+
+      '<div class="row">'+buttons()+'</div>'+
+      '<button class="ghost" id="again">Пройти заново</button>'+
+      '<p class="small">Сообщество «Колесо Баланса».</p>';
+    slides.push(cn);
+
+    slides.forEach(function(s){var w=el('div','slide'); w.appendChild(s); track.appendChild(w);});
+    for(var i=0;i<TOTAL;i++){var d=el('span','dot'); dotsEl.appendChild(d);}
+  }
+
+  /* ---- результат ---- */
+  function scores(){return answers.map(function(a){return a===null?2:a;});}
+  function radarSvg(sc){
+    var cx=110, cy=110, R=78;
+    function rad(v){return R*(0.30+0.70*(v-1)/2);}
+    function p(i,r){var a=-Math.PI/2+i*Math.PI/3; return [cx+r*Math.cos(a), cy+r*Math.sin(a)];}
+    var grid='';
+    [1,2,3].forEach(function(v){
+      var pts=[0,1,2,3,4,5].map(function(i){return p(i,rad(v)).map(function(n){return n.toFixed(1)}).join(',');}).join(' ');
+      grid+='<polygon points="'+pts+'" fill="none" stroke="#F5F0E1" stroke-opacity=".14" stroke-width="1"/>';
+    });
+    var axes='';
+    for(var i=0;i<6;i++){var e=p(i,R); axes+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#F5F0E1" stroke-opacity=".14"/>';}
+    var shape=[0,1,2,3,4,5].map(function(i){return p(i,rad(sc[i])).map(function(n){return n.toFixed(1)}).join(',');}).join(' ');
+    var labels='';
+    var min=Math.min.apply(null,sc);
+    for(var j=0;j<6;j++){
+      var q=p(j,R+20), anchor=(q[0]<cx-4)?'end':(q[0]>cx+4?'start':'middle');
+      var low=sc[j]===min;
+      labels+='<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="'+anchor+'" font-family="Manrope, sans-serif" font-size="11.5" font-weight="'+(low?800:600)+'" fill="'+(low?'#F4C542':'rgba(245,240,225,.72)')+'">'+SECTORS[j]+'</text>';
+    }
+    var dots='';
+    for(var k=0;k<6;k++){var dp=p(k,rad(sc[k])); dots+='<circle cx="'+dp[0].toFixed(1)+'" cy="'+dp[1].toFixed(1)+'" r="'+(sc[k]===min?5:3.4)+'" fill="'+(sc[k]===min?'#F4C542':'#00CED1')+'"/>';}
+    return '<svg viewBox="-34 -6 288 232" role="img" aria-label="Ваше колесо: оценки по шести сферам">'+grid+axes+
+      '<g class="ring"><circle cx="'+cx+'" cy="'+cy+'" r="'+(R+4)+'" fill="none" stroke="#D4AF37" stroke-opacity=".5" stroke-width="1.2"/></g>'+
+      '<polygon points="'+shape+'" fill="#00CED1" fill-opacity=".18" stroke="#00CED1" stroke-width="2" stroke-linejoin="round"/>'+dots+labels+'</svg>';
+  }
+  function renderResult(){
+    var sc=scores(), min=Math.min.apply(null,sc), max=Math.max.apply(null,sc);
+    var low=[]; sc.forEach(function(v,i){ if(v===min) low.push(i); });
+    var main=low[0], spread=max-min;
+    var amp = spread>=2 ? '5deg' : (spread===1 ? '2.6deg' : '0deg');
+    var calm = spread===0;
+    var total=sc.reduce(function(x,y){return x+y;},0);
+    var level = total>=14 ? 'высокий' : (total>=10 ? 'средний' : 'низкий');
+    var verdict='Ваш ресурс: <em>'+total+' из 18</em>, '+level+' уровень';
+    var detail;
+    if(calm && max===3){ detail='Во всех шести сферах вы отметили, что опора есть. Хороший момент, чтобы закрепить: выберите любую практику и сделайте её привычкой.'; }
+    else if(calm){ detail='Все сферы на среднем уровне, ничего не просело резко, но и запаса пока нет. Начните с любой практики и посмотрите, какая сфера откликнется.'; }
+    else {
+      var rest=low.slice(1).map(function(i){return '«'+SECTORS[i]+'»';});
+      detail = 'Больше всего сил уходит из сферы «'+SECTORS[main]+'».' + (rest.length?(' Рядом с ней просела '+(rest.length>1?'и ':'')+rest.join(', ')+'.'):'') + ' Давайте начнём с неё: следующий слайд даёт одну маленькую практику.';
+    }
+    var wrap=document.getElementById('resultCard');
+    wrap.innerHTML='<div class="eyebrow">Ваше колесо</div>'+
+      '<div class="wheelwrap"><div class="rock'+(calm?' calm':'')+'" style="--amp:'+amp+'">'+radarSvg(sc)+'</div></div>'+
+      '<h2 class="verdict">'+verdict+'</h2>'+
+      '<p class="lede">'+detail+'</p>'+
+      '<div class="spacer"></div>'+
+      '<button class="cta" data-go="'+(RESULT+1)+'">Показать мою практику <span aria-hidden="true">→</span></button>'+
+      '<p class="small">Это игра, а не диагноз.</p>';
+    // практика
+    var pr=PRACTICE[main], practiceCard=document.getElementById('practiceCard');
+    var tg=SECTORS.map(function(s,i){return '<span class="tag'+(i===main?' on':'')+'">'+s+'</span>';}).join('');
+    practiceCard.innerHTML='<div class="eyebrow">Практика для сферы «'+SECTORS[main]+'»</div>'+
+      '<h2 class="q">'+esc(pr.t)+'</h2>'+
+      '<p class="practice">'+esc(pr.p)+'</p>'+
+      (pr.n?'<p class="small">'+esc(pr.n)+'</p>':'')+
+      '<div class="spacer"></div>'+
+      '<p class="small">Сделайте практику сейчас, а потом вернитесь к колесу: пройдите игру заново и посмотрите, что изменилось. Практики общие и не заменяют консультацию врача.</p>'+
+      '<div class="tags">'+tg+'</div>'+
+      '<button class="cta" data-go="'+(RESULT+2)+'">Что дальше <span aria-hidden="true">→</span></button>';
+  }
+
+  /* ---- навигация ---- */
+  function canGo(i){ // можно ли уйти со слайда i вперёд
+    if(i>=1 && i<=QUESTIONS.length) return answers[i-1]!==null;
+    return true;
+  }
+  function render(){
+    track.style.transform='translateX(-'+(cur*100)+'%)';
+    var dots=dotsEl.children;
+    for(var i=0;i<dots.length;i++){ dots[i].className='dot'+(i===cur?' on':(i<cur?' done':'')); }
+    prevB.disabled = cur===0;
+    nextB.disabled = (cur>=TOTAL-1) || !canGo(cur);
+    var qn = (cur>=1 && cur<=QUESTIONS.length);
+    hint.textContent = (qn && answers[cur-1]===null) ? 'Выберите ответ, чтобы идти дальше' : (cur===0?'Листайте или нажмите «Начать»':(cur===RESULT?'Практика на следующем слайде: листайте дальше':''));
+    countEl.textContent = (cur>=1 && cur<=QUESTIONS.length) ? (cur+' / '+QUESTIONS.length) : '';
+    drawMini();
+  }
+  function go(i){
+    if(i<0||i>=TOTAL) return;
+    if(i>cur && !canGo(cur)) return;
+    if(i>=RESULT) renderResult();
+    cur=i; render();
+  }
+  prevB.addEventListener('click',function(){go(cur-1)});
+  nextB.addEventListener('click',function(){go(cur+1)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight') go(cur+1); else if(e.key==='ArrowLeft') go(cur-1);
+  });
+  // свайп
+  var sx=null, sy=null, view=document.getElementById('view');
+  view.addEventListener('pointerdown',function(e){ if(e.target.closest('button,a')) return; sx=e.clientX; sy=e.clientY; });
+  view.addEventListener('pointerup',function(e){
+    if(sx===null) return;
+    var dx=e.clientX-sx, dy=e.clientY-sy; sx=null;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ go(dx<0?cur+1:cur-1); }
+  });
+  view.addEventListener('pointercancel',function(){sx=null});
+
+  build();
+  document.getElementById('start').addEventListener('click',function(){go(1)});
+  document.getElementById('again').addEventListener('click',function(){answers=[null,null,null,null,null,null];
+    document.querySelectorAll('.opt').forEach(function(b){b.setAttribute('aria-pressed','false')}); go(0);});
+  track.addEventListener('click',function(e){
+    var g=e.target.closest('[data-go]'); if(g){ go(+g.getAttribute('data-go')); return; }
+    var b=e.target.closest('.opt'); if(!b) return;
+    var qi=+b.getAttribute('data-q'), v=+b.getAttribute('data-v');
+    answers[QUESTIONS[qi].s]=v;
+    b.parentNode.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    render();
+    setTimeout(function(){ if(cur===qi+1) go(cur+1); },380);
+  });
+  render();
+})();
+</script>
+
+</body></html>

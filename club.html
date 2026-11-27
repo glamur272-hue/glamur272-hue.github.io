@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клуб «Центр Ресурсов» · Колесо Баланса</title>
+<style>
+:root{--gold:#e7bd55;--gold2:#f6d987;--cream:#fffaf0;--ink:#071b1c;--teal:#063f40;--glass:rgba(3,27,29,.83);--line:rgba(231,189,85,.5)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#031719;color:var(--cream);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+html,body{min-height:100%}
+.page{max-width:1040px;margin:0 auto;min-height:100vh;background:radial-gradient(circle at 50% 0%,rgba(103,239,220,.34),transparent 30%),radial-gradient(circle at 8% 42%,rgba(35,184,178,.30),transparent 29%),radial-gradient(circle at 92% 74%,rgba(55,211,196,.26),transparent 31%),linear-gradient(180deg,#16888a 0%,#0c7378 34%,#095f68 70%,#074d5b 100%);position:relative}
+.page:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,52,58,.20),transparent 18%,transparent 82%,rgba(0,52,58,.20));pointer-events:none}
+.content{position:relative;padding:42px 26px 76px;max-width:900px;margin:0 auto}
+.eyebrow{text-align:center;color:var(--gold2);font:700 12px/1.2 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:3px 0 14px}
+h1,h2{font-weight:400;line-height:1.15;text-wrap:balance}h1{font-size:clamp(32px,7vw,60px);text-align:center;color:var(--gold2);margin:0 auto 18px;max-width:680px;text-shadow:0 2px 20px #000}
+h2{font-size:clamp(27px,5vw,40px);color:var(--gold2);margin:0 0 17px}
+h3{font-size:20px;color:var(--gold2);margin:21px 0 8px}
+.lead{text-align:center;font-size:clamp(18px,3.5vw,23px);margin:0 auto 27px;max-width:640px;text-shadow:0 2px 8px #000}
+.hero{padding:25px 20px 27px;background:linear-gradient(145deg,rgba(15,117,119,.82),rgba(6,76,86,.72));border:1px solid var(--line);border-radius:25px;box-shadow:0 0 35px rgba(0,0,0,.42),inset 0 0 30px rgba(231,189,85,.06);backdrop-filter:blur(2px)}
+.section{margin-top:24px;padding:28px 25px;background:linear-gradient(145deg,rgba(10,105,110,.86),rgba(5,76,87,.80));border:1px solid rgba(231,189,85,.34);border-radius:22px;box-shadow:0 15px 35px rgba(0,0,0,.27),inset 0 0 35px rgba(22,161,151,.1);backdrop-filter:blur(3px)}
+p{margin:0 0 15px;font-size:17px}strong{color:var(--gold2)}
+.questions{display:grid;gap:10px;margin:18px 0 8px}.question{padding:12px 15px;border-left:3px solid var(--gold);background:rgba(2,62,72,.30);font-size:18px;font-style:italic}
+.quote{margin:18px 0;padding:18px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:18px;font-style:italic;color:#fffdf5}.quote p{margin:0 0 10px}.quote p:last-child{margin:0}
+.story{background:linear-gradient(135deg,rgba(246,211,112,.20),rgba(4,73,82,.46));border:1px solid rgba(246,217,135,.6);padding:20px;border-radius:18px;margin:20px 0}.story .sum{font-size:28px;color:var(--gold2);text-align:center;margin:0 0 9px;font-weight:bold}
+.steps{display:grid;gap:12px;margin:17px 0}.step{display:flex;gap:12px;align-items:flex-start}.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:#092629;display:grid;place-items:center;font:bold 16px Arial,sans-serif;margin-top:2px}.step p{margin:0}
+.links{display:grid;gap:11px;margin:20px 0}.btn{display:block;text-align:center;padding:13px 16px;border-radius:12px;text-decoration:none;font:bold 16px Arial,sans-serif;letter-spacing:.02em;color:#092629;background:linear-gradient(100deg,var(--gold),var(--gold2));box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{color:var(--cream);background:linear-gradient(100deg,#0c7674,#0a5558);border:1px solid rgba(246,217,135,.7)}
+.club{border:2px solid var(--gold);background:linear-gradient(145deg,rgba(13,132,130,.94),rgba(5,78,88,.92));box-shadow:0 0 35px rgba(231,189,85,.14)}.price{text-align:center;color:var(--gold2);font-size:30px;font-weight:bold;margin:13px 0 17px}.small{text-align:center;color:#d5e5df;font:14px/1.5 Arial,sans-serif;margin-top:11px}
+.footer{text-align:center;color:#d3dfd8;font:14px/1.5 Arial,sans-serif;margin:25px 0 0}.gold{color:var(--gold2)}
+@media(max-width:560px){.content{padding:24px 12px 50px}.section{padding:23px 17px;border-radius:18px}.hero{padding:22px 14px}.section p{font-size:16px}.question{font-size:16px}}
+
+.feat{padding:14px 16px;border-left:3px solid var(--gold);background:rgba(2,62,72,.30);font-size:17px;margin:0}
+.feat b{display:block;color:var(--gold2);font-size:18px;margin-bottom:3px}
+.feats{display:grid;gap:12px;margin:18px 0}
+@media(min-width:761px){.feats{grid-template-columns:1fr 1fr;gap:14px}.feats .feat:last-child:nth-child(odd){grid-column:1/-1}.questions{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr 1fr;align-items:stretch}.step{background:rgba(2,62,72,.30);border-left:3px solid var(--gold);padding:14px 16px}.links.social{grid-template-columns:1fr 1fr 1fr}}
+p{font-size:18px}
+@media(max-width:560px){.section p{font-size:17px}.feat{font-size:16.5px}}
+
+/* Luxury finish: luminous turquoise, gold glints and dimensional frames */
+body:before, body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
+body:before{opacity:.55;background-image:radial-gradient(circle,rgba(246,217,135,.95) 0 1px,transparent 1.7px),radial-gradient(circle,rgba(255,255,255,.8) 0 1px,transparent 1.5px);background-size:97px 113px,163px 149px;background-position:20px 30px,80px 10px;mix-blend-mode:screen}
+body:after{background:radial-gradient(ellipse at center,transparent 45%,rgba(0,15,22,.48) 100%)}
+.page{z-index:1;overflow:hidden;background:transparent}
+.page:after{content:"";position:absolute;inset:16px;border:1px solid rgba(246,217,135,.32);border-radius:28px;pointer-events:none;box-shadow:inset 0 0 0 7px rgba(246,217,135,.04),inset 0 0 34px rgba(96,238,218,.10),0 0 32px rgba(246,217,135,.08)}
+.content{z-index:2}
+.hero,.section{position:relative;overflow:hidden}
+.hero:before,.section:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 24%,rgba(255,255,255,.10) 33%,transparent 42%);transform:translateX(-115%);animation:sheen 9s ease-in-out infinite}
+.hero:after,.section:after{content:"✦  ·  ✧  ·  ✦";position:absolute;right:22px;top:14px;color:rgba(246,217,135,.65);font:15px Arial,sans-serif;letter-spacing:8px;text-shadow:0 0 13px rgba(246,217,135,.9);pointer-events:none}
+.hero{border:1px solid rgba(246,217,135,.75);box-shadow:0 0 0 1px rgba(18,179,169,.35),0 0 28px rgba(41,218,201,.18),0 18px 42px rgba(0,0,0,.34),inset 0 0 34px rgba(246,217,135,.12)}
+.section{border:1px solid rgba(155,238,220,.35);box-shadow:0 0 0 1px rgba(246,217,135,.12),0 16px 38px rgba(0,0,0,.30),inset 0 0 40px rgba(33,192,181,.10)}
+.section:nth-of-type(odd){border-color:rgba(246,217,135,.55)}
+.club{border:2px solid rgba(246,217,135,.92)!important;box-shadow:0 0 0 1px rgba(246,217,135,.25),0 0 34px rgba(246,217,135,.20),0 18px 45px rgba(0,0,0,.42),inset 0 0 42px rgba(32,204,193,.15)}
+h1,h2,h3,.gold,.price,strong{background:linear-gradient(110deg,#f6d987 0%,#fff6c4 24%,#d9a83d 48%,#fff0a5 68%,#c8942d 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 22px rgba(246,217,135,.17);animation:goldFlow 8s linear infinite}
+h1{filter:drop-shadow(0 3px 18px rgba(0,0,0,.65))}
+.question,.feat{border-left-color:#f1c85d;box-shadow:inset 0 0 22px rgba(27,173,165,.09),0 0 0 1px rgba(246,217,135,.06)}
+.btn{border:1px solid rgba(255,245,190,.75);box-shadow:0 0 0 1px rgba(246,217,135,.14),0 0 22px rgba(246,217,135,.20),0 8px 20px rgba(0,0,0,.32)}
+.btn.secondary{box-shadow:0 0 0 1px rgba(246,217,135,.32),0 0 20px rgba(42,204,190,.20),0 8px 20px rgba(0,0,0,.28)}
+.num{box-shadow:0 0 14px rgba(246,217,135,.55)}
+@keyframes goldFlow{to{background-position:220% center}}
+@keyframes sheen{0%,62%{transform:translateX(-115%)}78%,100%{transform:translateX(115%)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="page"><div class="content">
+
+<section class="hero">
+<div class="eyebrow">Колесо Баланса</div>
+<h1>Все эксперты «Колеса Баланса» в одном месте: смотрите, спрашивайте, выбирайте своего</h1>
+<p class="lead">Конференции бесплатные. А если хочется больше, есть клуб «Центр Ресурсов».</p>
+</section>
+
+<section class="section">
+<h2>Когда в жизни становится сложно</h2>
+<p>Советов вокруг слишком много, а понятного ответа нет.</p>
+<div class="questions"><div class="question">Почему я постоянно устаю?</div><div class="question">Почему в отношениях снова повторяется один и тот же сценарий?</div><div class="question">Почему я много работаю, но не чувствую роста?</div><div class="question">Почему понимаю, что нужно что-то менять, но не могу сделать первый шаг?</div></div>
+<p>В интернете легко найти десятки противоположных мнений. Один специалист говорит одно, другой предлагает совершенно другое. Информации становится больше, а понять, что подходит именно вам, по-прежнему трудно.</p>
+</section>
+
+<section class="section">
+<h2>Что даёт «Колесо Баланса»</h2>
+<p>Мы собрали в одном месте экспертов из разных сфер: тело, энергия, дело, отношения, красота и окружение. На наших онлайн-конференциях каждый эксперт спокойно объясняет свой подход, и вы понимаете, чей вам близок, ещё до консультации и до покупки программы.</p>
+<p>За четыре месяца у нас прошло <strong>четыре конференции</strong>, выступили около <strong>тридцати пяти экспертов</strong>, это <strong>сорок выступлений</strong>. Конференции открыты для всех бесплатно.</p>
+<div class="quote"><p>«Некоторые моменты тронули до слёз, потому что это было связано с моим периодом жизни».</p><p>«Слушала на одном дыхании».</p><p>«Невероятные люди всегда собираются».</p></div>
+</section>
+
+<section class="section club">
+<div class="eyebrow">Клуб «Центр Ресурсов»</div>
+<h2>Не просто архив записей. Круг экспертов на расстоянии одного сообщения</h2>
+<p>Видео в интернете миллионы, но видео не ответит на ваш вопрос. В клубе вы не просто смотрите: вы спрашиваете — и вам отвечает специалист, которого вы уже видели в деле на конференции. Не «ещё один курс», а свои люди, которые разбираются.</p>
+
+<h3>Что вы получаете сразу</h3>
+<div class="feats">
+<div class="feat"><b>Архив трёх конференций целиком</b>Около пятнадцати часов эфиров, порядка тридцати выступлений. Ничего не пропадает: любое выступление можно посмотреть в удобное время, даже то, которое вы пропустили.</div>
+<div class="feat"><b>Лучшие моменты по сферам жизни</b>Двадцать три короткие нарезки по темам: тело, энергия, дело, отношения, красота, окружение. Нет времени на пятичасовую запись? Возьмите пять минут по своей теме.</div>
+<div class="feat"><b>Практики и гайды экспертов</b>Шесть PDF-материалов, которые эксперты обычно дают только своим клиентам. Это то, что можно сделать, а не просто послушать.</div>
+</div>
+
+<h3>Что происходит регулярно</h3>
+<div class="feats">
+<div class="feat"><b>Вопросы эксперту</b>Задайте вопрос про вашу ситуацию в любой момент и получите ответ специалиста, без записи на консультацию. Ответы остаются в клубе и складываются в живую библиотеку готовых решений.</div>
+<div class="feat"><b>Форум раз в месяц</b>Живой саммит: несколько экспертов, каждый по своей теме. Плюс отдельные эфиры экспертов. Все записи остаются в клубе.</div>
+</div>
+
+<h3>Бонус, чтобы начать сразу</h3>
+<div class="feats">
+<div class="feat"><b>Марафон «Колесо за 7 дней» (PDF)</b>Семь практик по сферам жизни: за неделю вы увидите, какая часть вашего колеса проседает сильнее всего, и сделаете первый шаг. Этот файл остаётся у вас навсегда, даже если решите не оставаться в клубе.</div>
+</div>
+
+<h3>И ещё</h3>
+<div class="feats">
+<div class="feat"><b>Наши эксперты</b>У каждого эксперта клуба своё знакомство: кто он, с чем помогает, как его найти. Выбирайте того, кто нужен вам сейчас.</div>
+</div>
+
+<h3>Как это устроено</h3>
+<p>Клуб живёт в Telegram: закрытая группа с разделами по темам. Доступ к материалам действует, пока вы в клубе. Отменить участие можно в любой момент, без долгих объяснений.</p>
+
+<h3>Сколько это стоит</h3>
+<div class="price">999 рублей в месяц</div>
+<p style="text-align:center">Это 33 рубля в день — дешевле поездки в транспорте. Для сравнения: одна личная консультация эксперта такого уровня стоит несколько тысяч рублей. Здесь за месяц вы получаете доступ ко всем экспертам сразу и право задавать им вопросы.</p>
+<p style="text-align:center"><strong>С января цена для новых участников станет 1 499 рублей в месяц.</strong> Клуб растёт, архив пополняется каждый месяц, и цена растёт вместе с ним. Но для тех, кто войдёт до конца декабря, стартовая цена 999 рублей закрепляется навсегда, пока вы в клубе.</p>
+
+<h3>Попробуйте, прежде чем решите</h3>
+<p>Первая неделя в клубе — 51 рубль. Полный доступ ко всему: смотрите архив, задайте свой вопрос эксперту, заберите практики. Если поймёте, что это не ваше, просто не продлеваете: без объяснений и звонков, а PDF-практики марафона останутся у вас.</p>
+
+<h3>Кому клуб не подходит</h3>
+<p>Тем, кто ждёт, что жизнь изменится сама после оплаты: клуб работает, только если вы смотрите, пробуете и спрашиваете. Тем, кому нужна срочная личная помощь: клуб не заменяет терапию или личную консультацию, но помогает выбрать своего специалиста для неё. И тем, кто любит покупать курсы и не открывать: здесь всё короткое и по делу.</p>
+
+<h3>Как войти</h3>
+<div class="steps">
+<div class="step"><div class="num">1</div><p>Откройте приложение «Колесо Баланса» и пройдите диагностику «Колесо Ресурса»: две минуты, и вы увидите свою самую просевшую сферу.</p></div>
+<div class="step"><div class="num">2</div><p>Попадёте в клуб на неделю за 51 рубль. Первым делом заберите марафон и нарезку по своей сфере.</p></div>
+<div class="step"><div class="num">3</div><p>Если приложение долго открывается или не открывается, напишите мне в личные сообщения. Я пришлю доступ напрямую.</p></div>
+</div>
+<div class="links">
+<a class="btn" href="https://t.me/anna_kolieso_bot/aboutme?startapp=p_7cLg1RNZyRtykq5i0lw78c_lp" target="_blank" rel="noopener">Пройти диагностику и зайти в клуб</a>
+<a class="btn secondary" href="https://t.me/m/VXb5bFuIOTFi" target="_blank" rel="noopener">Написать мне в личные сообщения</a>
+</div>
+<p class="small">Мы не обещаем определённый результат: он зависит от вашей темы и от того, что вы возьмёте из материалов. Клуб даёт возможность спокойно познакомиться со специалистами и выбрать тех, кому вы доверяете.</p>
+</section>
+
+<section class="section">
+<h2>Сначала знакомство, потом решение</h2>
+<p>Одна из подписчиц услышала на конференции историю и объяснение специалиста, в которых узнала собственную ситуацию. Она написала эксперту, описала свой запрос и поняла, что ей нужна более глубокая работа.</p>
+<div class="story"><p>В итоге она пришла к этому специалисту на личное сопровождение. Это возможно не для всех и необязательно, это отдельная возможность для тех, кто готов двигаться глубже.</p><p>Она не покупала вслепую и не решала под давлением: сначала увидела специалиста на эфире, услышала его подход и только потом доверила ему свою ситуацию.</p></div>
+<p>Именно для этого мы создаём «Колесо Баланса»: чтобы вы познакомились со специалистом, его мышлением и способом работы, а решение о следующем шаге принимали потом.</p>
+</section>
+
+<section class="section">
+<h2>Как начать бесплатно</h2><p>Первый шаг простой. Подпишитесь на «Колесо Баланса» там, где вам удобнее:</p>
+<div class="links social"><a class="btn" href="https://vk.ru/club240021998" target="_blank" rel="noopener">ВКонтакте</a><a class="btn" href="https://max.ru/join/6J01tIU0XmdkO3RpoCOZng4ZWJrKCbFHuQe8MW4YHp8" target="_blank" rel="noopener">Max</a><a class="btn" href="https://t.me/kolesoresursa" target="_blank" rel="noopener">Telegram</a></div>
+<p>Следите за анонсами, выбирайте нужные темы и приходите на конференции. Следующая конференция «Формула равновесия» пройдёт 18 ноября.</p>
+</section>
+
+<section class="section">
+<h2>Вы эксперт и хотите выйти к людям?</h2>
+<p>Если вы сами специалист и хотите, чтобы о вас узнали, мы помогаем собрать публичный образ эксперта, оформить канал и выйти на сцену нашей конференции. Подробности и условия на отдельной странице.</p>
+<div class="links"><a class="btn" href="flagman.html">Выход в публичность: подробности</a><a class="btn secondary" href="index.html">Только выступить на конференции</a></div>
+</section>
+
+<div class="footer"><span class="gold">Колесо Баланса</span><br>Знания, эксперты и решения, собранные в одном пространстве.<br>Анна Плаксина, продюсер</div>
+</div></main>
+</body></html>
