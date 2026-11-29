@@ -68,6 +68,33 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-light); b
 .gold-button { color: var(--ink); background: linear-gradient(115deg, var(--gold), var(--gold-glint), var(--gold)); box-shadow: 0 10px 34px rgba(212,175,55,.17); }
 .gold-button:hover, .dark-button:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(212,175,55,.3); }
 .gold-button span, .dark-button span { font-size: 20px; line-height: .5; }
+.hero-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 18px;
+  margin-top: 28px; padding: 22px 36px; min-width: min(100%, 420px);
+  font-size: 16px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800;
+  color: var(--ink);
+  background: linear-gradient(115deg, #c9961f, var(--gold-glint), #fff0ad, var(--gold));
+  background-size: 200% auto;
+  box-shadow: 0 0 0 2px rgba(246,228,163,.55), 0 14px 42px rgba(212,175,55,.45), 0 0 60px rgba(246,228,163,.22);
+  border: none; cursor: pointer; transition: .25s ease;
+  animation: ctaPulse 2.8s ease-in-out infinite;
+}
+.hero-cta span { font-size: 26px; line-height: .5; }
+.hero-cta:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 0 0 2px rgba(246,228,163,.85), 0 20px 50px rgba(212,175,55,.55); }
+.hero-soft-links { margin-top: 18px; font-size: 13px; line-height: 1.65; color: rgba(207,228,220,.72); max-width: 480px; }
+.hero-soft-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.hero-conf {
+  margin-top: 26px; max-width: 520px; padding: 18px 20px;
+  border: 1px solid rgba(246,228,163,.5); border-left: 4px solid var(--gold-glint);
+  background: rgba(3,32,38,.35); font-size: 15.5px; line-height: 1.65; color: var(--cream);
+}
+.cta-bridge { padding: 72px 0; text-align: center; border-top: 2px solid rgba(246,228,163,.6); border-bottom: 2px solid rgba(246,228,163,.6); }
+.cta-bridge .hero-cta { margin-top: 18px; }
+.cta-bridge p { margin: 12px auto 0; max-width: 520px; color: var(--mist); font-size: 16px; line-height: 1.6; }
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(246,228,163,.45), 0 14px 42px rgba(212,175,55,.4), 0 0 40px rgba(246,228,163,.15); }
+  50% { box-shadow: 0 0 0 3px rgba(246,228,163,.85), 0 18px 48px rgba(212,175,55,.55), 0 0 70px rgba(246,228,163,.32); }
+}
 .hero-art { position: relative; align-self: stretch; min-height: 660px; display: flex; justify-content: center; align-items: center; }
 .hero-art:after { content: ''; position: absolute; inset: 10% 2% 1%; border: 1px solid rgba(228,199,106,.25); border-radius: 50% 50% 0 0; transform: rotate(-5deg); pointer-events: none; }
 .hero-art img { width: min(100%, 560px); height: 690px; object-fit: cover; object-position: center 46%; filter: saturate(1.05) contrast(1.02); mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 90%, transparent 100%); }
@@ -253,6 +280,8 @@ blockquote { margin: 70px 0 0; padding: 29px 0 29px 30px; border-left: 2px solid
   .final-art { height: 420px; }
 }
 @media (max-width: 560px) {
+  .hero-cta { width: 100%; min-width: 0; padding: 20px 18px; font-size: 14px; gap: 12px; letter-spacing: .08em; }
+  .hero-cta span { font-size: 22px; }
   .top-cta { padding: 10px 11px; font-size: 8px; }
   .brand { font-size: 9px; }
   h1 { font-size: 58px; }
@@ -319,9 +348,9 @@ blockquote { margin: 70px 0 0; padding: 29px 0 29px 30px; border-left: 2px solid
       <b><span class="hl">30 минут</span> выступления — и готовый пакет продвижения, который продолжит работать на вас после эфира</b>
     </div>
     <p class="hero-lead">Вы помогаете людям решать их проблемы. Мы помогаем этим людям узнать о вас.</p>
-    <p class="hero-note">Онлайн-конференция <span class="hl">«Год в балансе»</span>, <span class="hl">23 декабря 2026</span>. Всего 10 спикеров, сейчас свободно <span class="hl">8 мест</span>. Заявки принимаем до <span class="hl">12 декабря</span> включительно.</p>
-    <p class="hero-note" style="margin-top:14px;">Уже 5 конференций, 50 выступлений, 40+ экспертов. Сначала можно посмотреть, как мы работаем: <a href="https://t.me/kolesoresursa" target="_blank" rel="noreferrer" style="color:inherit; text-decoration:underline; text-underline-offset:3px;">канал</a>, <a href="otzyvy.html" style="color:inherit; text-decoration:underline; text-underline-offset:3px;">отзывы</a>, <a href="https://t.me/+80NB9bFjsl41NTVi" target="_blank" rel="noreferrer" style="color:inherit; text-decoration:underline; text-underline-offset:3px;">бесплатный клуб экспертов «Колесо Баланса»</a>.</p>
-    <a class="gold-button" href="#route">Хочу стать спикером <span>↓</span></a>
+    <div class="hero-conf">Онлайн-конференция <span class="hl">«Год в балансе»</span>, <span class="hl">23 декабря 2026</span>. Всего 10 спикеров, сейчас свободно <span class="hl">6 мест</span>. Заявки принимаем до <span class="hl">12 декабря</span> включительно.</div>
+    <a class="hero-cta" href="#route">Хочу стать спикером <span>↓</span></a>
+    <p class="hero-soft-links">Уже 5 конференций, 50 выступлений, 40+ экспертов. Можно сначала посмотреть: <a href="https://t.me/kolesoresursa" target="_blank" rel="noreferrer">канал</a>, <a href="otzyvy.html">отзывы</a>, <a href="https://t.me/+80NB9bFjsl41NTVi" target="_blank" rel="noreferrer">бесплатный клуб экспертов</a>.</p>
   </div>
   <div class="hero-art">
     <img src="flagman-images/portal-stage.jpg" alt="Золотой портал к сцене">
@@ -331,7 +360,7 @@ blockquote { margin: 70px 0 0; padding: 29px 0 29px 30px; border-left: 2px solid
   <div class="hero-bottom"><span>КОЛЕСО БАЛАНСА</span><span>ПРИГЛАШЕНИЕ СПИКЕРАМ</span><span>2026</span></div>
 </section>
 
-<section class="intro section-teal-1">
+<section id="route" class="intro section-teal-1">
   <div class="section-wrap intro-grid">
     <div class="intro-title"><div class="section-kicker"><span class="gold-mark">✦</span>ВЫГОДА ДЛЯ ВАС</div><h2>Не просто выступление.<br><em>Возможность найти своего клиента.</em></h2></div>
     <div class="intro-text">
@@ -344,19 +373,6 @@ blockquote { margin: 70px 0 0; padding: 29px 0 29px 30px; border-left: 2px solid
     <div>Новая аудитория</div>
     <div>Узнаваемость и доверие</div>
     <div>Возможность привлечь клиентов</div>
-  </div>
-</section>
-
-<section class="manifesto section-deep" id="route">
-  <div class="section-wrap manifesto-wrap">
-    <div class="manifesto-copy">
-      <div class="section-kicker"><span class="gold-mark">✦</span>КАК ПРИХОДИТ КЛИЕНТ</div>
-      <h2>Два подписчика.<br><em>Один человек пришёл сам.</em></h2>
-      <p>«Пришло всего два подписчика. Но! Уже есть продажа. Девушка прочитала пост-знакомство, узнала в нем свою ситуацию, написала в личку, мы созвонились, и она зашла в личное сопровождение.»</p>
-      <p>150 000 рублей — сумма, которую клиентка заплатила этому спикеру за личное сопровождение после знакомства. История реальная. Такого же результата мы не обещаем: мы делаем условия, в которых вас могут заметить.</p>
-      <div class="chain"><span>Качество контакта</span><i>·</i><span>Не случайный охват</span><i>·</i><span>Точное знакомство</span></div>
-    </div>
-    <div class="manifesto-stat"><b>2</b><span>подписчика и один<br>свой клиент</span></div>
   </div>
 </section>
 
@@ -392,6 +408,19 @@ blockquote { margin: 70px 0 0; padding: 29px 0 29px 30px; border-left: 2px solid
   </div>
 </section>
 
+<section class="manifesto section-deep" id="case">
+  <div class="section-wrap manifesto-wrap">
+    <div class="manifesto-copy">
+      <div class="section-kicker"><span class="gold-mark">✦</span>КАК ПРИХОДИТ КЛИЕНТ</div>
+      <h2>Клиент пришёл к спикеру<br><em>на сопровождение сам.</em></h2>
+      <p>«Пришло всего два подписчика. Но! Уже есть продажа. Девушка прочитала пост-знакомство, узнала в нем свою ситуацию, написала в личку, мы созвонились, и она зашла в личное сопровождение.»</p>
+      <p>Клиентка оплатила спикеру личное сопровождение. Сумма той сделки: 150 000 рублей. Это чек услуги спикера, не стоимость участия в конференции. История реальная. Такого же результата мы не обещаем: мы делаем условия, в которых вас могут заметить.</p>
+      <div class="chain"><span>Качество контакта</span><i>·</i><span>Не случайный охват</span><i>·</i><span>Точное знакомство</span></div>
+    </div>
+    <div class="manifesto-stat"><b>2</b><span>подписчика и один<br>свой клиент</span></div>
+  </div>
+</section>
+
 <section class="week-section" id="steps">
   <div class="section-wrap">
     <div class="section-kicker"><span class="gold-mark">✦</span>КАК СТАТЬ СПИКЕРОМ</div>
@@ -405,6 +434,9 @@ blockquote { margin: 70px 0 0; padding: 29px 0 29px 30px; border-left: 2px solid
       <b>Сколько времени нужно от вас</b>
       <span>Почти ничего сверх эфира. Пара дней на правки текстов и визитки, которые мы готовим. Дальше читать информацию в канале экспертов и занести себя в сетку времени. Плюс 30 минут выступления 23 декабря. На тарифе «Эксперт» ещё опубликовать у себя три готовых поста о своём выступлении (тексты пишем мы). На «Премиум» постов у себя нет.</span>
     </div>
+    <p style="text-align:center; margin-top:40px;">
+      <a class="hero-cta" href="#price">Хочу стать спикером — условия <span>↓</span></a>
+    </p>
   </div>
 </section>
 
@@ -434,7 +466,7 @@ blockquote { margin: 70px 0 0; padding: 29px 0 29px 30px; border-left: 2px solid
     <div class="review-grid">
       <div class="review-card"><p>«После выступления два человека обратились за личной консультацией и разбором тестирования. Клиентами была высоко оценена моя работа».</p><cite>Оксана Тимофеева</cite><small>Профориентолог. Конференция «Точка опоры». Первое выступление на такую аудиторию. Реальная история, не гарантия такого же результата.</small></div>
       <div class="review-card"><p>«Несмотря на небольшой приход на канал, всего пара человек, но девушка зашла ко мне в клуб. Это очень приятно».</p><cite>Алена Черуканова</cite><small>После конференции. Реальная история, не гарантия такого же результата.</small></div>
-      <div class="review-card"><p>«Пришло всего два подписчика. Но! Уже есть продажа. Девушка прочитала пост-знакомство, узнала в нем свою ситуацию, написала в личку, мы созвонились, и она зашла в личное сопровождение за 150 000 рублей».</p><cite>Елена Мампория</cite><small>Реальная история. Не обещание и не гарантия такого же результата. Важнее качество контакта, а не число подписчиков. 150 000 — чек клиента спикера, не стоимость участия.</small></div>
+      <div class="review-card"><p>«Пришло всего два подписчика. Но! Уже есть продажа. Девушка прочитала пост-знакомство, узнала в нем свою ситуацию, написала в личку, мы созвонились, и она зашла в личное сопровождение.»</p><cite>Елена Мампория</cite><small>Клиентка оплатила спикеру сопровождение на 150 000 рублей — это чек её услуги, не цена места на конференции. Реальная история, не гарантия такого же результата.</small></div>
     </div>
     <div class="reviews-more"><a href="otzyvy.html">Смотреть все отзывы →</a></div>
     <p class="reviews-note">Хотите спросить у тех, кто уже выступал? Зайдите в <a href="https://t.me/+80NB9bFjsl41NTVi" target="_blank" rel="noreferrer">бесплатный клуб экспертов «Колесо Баланса»</a> и задайте вопрос в чате. Там как раз те, кто уже был на эфире. Чем больше экспертов в клубе, тем живее разговор.</p>
@@ -458,11 +490,21 @@ blockquote { margin: 70px 0 0; padding: 29px 0 29px 30px; border-left: 2px solid
   </div>
 </section>
 
+
+<section class="cta-bridge section-dark">
+  <div class="section-wrap">
+    <div class="section-kicker" style="justify-content:center;"><span class="gold-mark">✦</span>СЛЕДУЮЩИЙ ШАГ</div>
+    <h2 class="center-title" style="margin-top:18px;">Готовы выступить?<br><em>Смотрите условия.</em></h2>
+    <p>Ниже — тарифы «Эксперт» и «Премиум», что входит и сколько стоит место спикера.</p>
+    <a class="hero-cta" href="#price">Хочу стать спикером <span>↓</span></a>
+  </div>
+</section>
+
 <section class="price-section section-gold" id="price">
   <div class="section-wrap">
     <div class="section-kicker"><span class="gold-mark">✦</span>ВЫБЕРИТЕ ФОРМАТ</div>
     <h2 class="center-title">Что получаете<br><em>за какие деньги</em></h2>
-    <p class="center-sub"><span class="hl">«Год в балансе»</span>, 23 декабря 2026. Свободно <span class="hl">8 из 10</span> мест. Оплата до <span class="hl">12 декабря</span>. Место закрепляется после оплаты.</p>
+    <p class="center-sub"><span class="hl">«Год в балансе»</span>, 23 декабря 2026. Свободно <span class="hl">6 из 10</span> мест. Оплата до <span class="hl">12 декабря</span>. Место закрепляется после оплаты.</p>
     <div class="tariff-grid">
       <div class="tariff-card">
         <div class="tariff-name">Эксперт</div>
@@ -531,7 +573,7 @@ blockquote { margin: 70px 0 0; padding: 29px 0 29px 30px; border-left: 2px solid
       </table>
     </div>
 
-    <p class="price-note-row"><b>Почему оплатить сейчас.</b> На «Год в балансе» свободно <span class="hl">8 мест</span>, прием только до <span class="hl">12 декабря</span>. Цена закрепляется в момент оплаты. Рассрочка на 2–3 месяца. Полную оплату закрыть не позже чем за 10 дней до выступления. Условия для тех, кто уже выступал с нами, обсуждаем в переписке.</p>
+    <p class="price-note-row"><b>Почему оплатить сейчас.</b> На «Год в балансе» свободно <span class="hl">6 мест</span>, прием только до <span class="hl">12 декабря</span>. Цена закрепляется в момент оплаты. Рассрочка на 2–3 месяца. Полную оплату закрыть не позже чем за 10 дней до выступления. Условия для тех, кто уже выступал с нами, обсуждаем в переписке.</p>
     <p class="price-note-row"><b>Бонусы.</b> Привели 5 и более новых экспертов — выбор: личный эфир с продажей продукта или реферальная программа. Привели больше всех новых подписчиков — следующее участие бесплатное.</p>
   </div>
 </section>
@@ -553,7 +595,7 @@ blockquote { margin: 70px 0 0; padding: 29px 0 29px 30px; border-left: 2px solid
   <div class="section-wrap rules-grid">
     <div><div class="section-kicker"><span class="gold-mark">✦</span>СЕЙЧАС</div><h2>«Год в балансе»<br><em>23 декабря 2026</em></h2></div>
     <div class="rules-copy">
-      <p>Свободно <span class="hl">8 из 10</span> мест. Заявки и оплату принимаем только до <span class="hl">12 декабря</span> включительно.</p>
+      <p>Свободно <span class="hl">6 из 10</span> мест. Заявки и оплату принимаем только до <span class="hl">12 декабря</span> включительно.</p>
       <p>Ваш следующий клиент пока может даже не знать о вашем существовании. Возможно, он уже ищет специалиста именно вашего направления.</p>
       <p>Дайте ему возможность познакомиться с вами. Мы создадим площадку, подготовим материалы и поможем представить вас аудитории. Вам останется главное — показать, почему именно вам стоит доверять.</p>
     </div>
