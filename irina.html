@@ -19,8 +19,10 @@ h3{font-size:16px;margin:22px 0 8px;color:var(--teal)}
 .note{background:#fff;border:1px solid var(--line);padding:14px 16px;margin:0 0 20px;font-size:15px}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px;margin:0 0 8px}
 th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
-th{background:var(--teal);color:var(--paper);font-weight:600}
+th{background:#f7f3ea;color:var(--teal);font-weight:600}
 tr:nth-child(even) td{background:#f7f3ea}
+table.status-table th{background:#f4efe4;color:var(--teal)}
+table.status-table tr.free td{background:#f3efe4;font-weight:600}
 .dash{color:#999}
 .ok{color:var(--teal);font-weight:600}
 .bad{color:#8b2e2e}
@@ -31,15 +33,33 @@ tr:nth-child(even) td{background:#f7f3ea}
 <body>
 <div class="wrap">
   <h1>Таблицы для Ирины — полная картина</h1>
-  <p class="meta">Анна Плаксина · обновлено 29.11.2026 · фокус: 23.12 «Год в балансе» (+ 17.12 отдельно)</p>
+  <p class="meta">Анна Плаксина · статус мест обновлён 4.12.2026 · конференция 23 декабря «Год в балансе»</p>
 
   <div class="nav">
-    <a href="#svodka">Сводка</a>
+    <a href="#status">Статус 4.12</a>
+    <a href="#svodka">Сводка 29.11</a>
     <a href="#vystupali">Кто уже выступал</a>
     <a href="#baza">База А / Б / тёплые</a>
     <a href="#holod">Холодные (раньше)</a>
     <a href="#40">40 из твоего списка</a>
   </div>
+
+  <h2 id="status">Статус экспертов — 5 из 10 мест занято</h2>
+  <p class="small">Конференция 23 декабря. Занято 5 мест, свободно 5.</p>
+  <table class="status-table">
+    <thead>
+      <tr><th>Имя</th><th>Статус</th><th>Предоплата</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Анна Георги</td><td>Предоплата 3 000 ₽</td><td>Тариф «Эксперт» за 8 000 ₽, конференция 23 декабря</td></tr>
+      <tr><td>Вячеслав Эркинович</td><td>Предоплата 2 000 ₽</td><td>Тариф «Эксперт» за 8 000 ₽</td></tr>
+      <tr><td>Артём Козлов</td><td>Бесплатно</td><td>Место подтверждено, без предоплаты</td></tr>
+      <tr><td>Дмитрий Бодор</td><td>Подтвердил, оплата будет</td><td>—</td></tr>
+      <tr><td>Оксана Тимофеева</td><td>Оплата будет</td><td>—</td></tr>
+      <tr class="free"><td>5 мест свободно</td><td>Свободно</td><td>Конференция 23 декабря, всего 10 мест</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Ниже — рабочая картина на 29.11. Актуальный состав конференции — в таблице выше.</p>
 
   <div class="note" id="svodka">
     <strong>Сводка на 29.11.</strong> Оплат по 23.12 пока <strong>0</strong>. Вера Дикая — отказ.<br>
