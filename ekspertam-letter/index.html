@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как эксперту получать новых клиентов каждый месяц — Колесо Баланса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#032026; --night:#06383f; --sea:#0b4f5a; --teal:#126b68; --gold:#d4af37; --gold-2:#f4c542; --gold-deep:#8a6414; --gold-soft:#f6e4a3; --cream:#eaf6f4; --mist:#bfe3de; --mint:#e3f3f0; --tq:#1a6e73; --tq2:#2a9a98; --line:rgba(212,175,55,.55); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:#e8f5f3; color-scheme:light; }
+  body { font-family:Georgia,'Iowan Old Style','Palatino Linotype',Palatino,serif; color:#1f2f2e; line-height:1.72; font-size:18px; position:relative; overflow-x:hidden;
+    background: radial-gradient(circle at 100% 0%, rgba(42,154,152,.20), transparent 32%), linear-gradient(180deg,#eaf6f4 0%,#d9eeeb 100%); }
+  body:before, body:after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
+  body:before { width:420px; height:420px; right:-190px; top:-110px; border:1px solid rgba(212,175,55,.45); box-shadow:0 0 0 20px rgba(212,175,55,.08), 0 0 0 40px rgba(18,107,104,.06); }
+  body:after { width:300px; height:300px; left:-230px; top:900px; border:1px solid rgba(18,107,104,.3); }
+  .wrap { position:relative; z-index:1; max-width:780px; margin:0 auto; padding:40px 22px 80px; }
+  .hero { padding:30px 32px 26px; border:1px solid rgba(18,107,104,.5); border-radius:22px; background:linear-gradient(135deg,#0e5a68 0%,#1a6e73 55%,#2a9a98 100%); box-shadow:inset 0 0 0 3px rgba(244,197,66,.45), 0 12px 34px rgba(11,79,90,.22); margin-bottom:26px; }
+  .brand { font:700 12px/1 Arial,Helvetica,sans-serif; letter-spacing:.32em; text-transform:uppercase; color:var(--gold-soft); margin-bottom:16px; }
+  h1 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:38px; line-height:1.12; color:#fff; margin-bottom:16px; }
+  .byline { display:block; margin:0 0 16px; padding-left:12px; border-left:3px solid var(--gold); font:700 15px/1.4 Arial,Helvetica,sans-serif; color:#e6f7f4; letter-spacing:.01em; }
+  .when { display:inline-block; padding:7px 16px; border:1px solid var(--gold); border-radius:999px; color:#fff3c4; background:rgba(3,32,38,.28); font:700 13px/1.3 Arial,Helvetica,sans-serif; letter-spacing:.02em; }
+  .sub { font-size:19px; color:#3f5b5c; font-style:italic; margin:0 4px 30px; }
+  h2 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:31px; line-height:1.2; color:var(--sea); margin:52px 0 20px; }
+  h2:after { content:""; display:block; width:56px; height:3px; margin-top:10px; border-radius:2px; background:linear-gradient(90deg,var(--gold-2),var(--teal)); }
+  h3 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:23px; line-height:1.25; color:var(--sea); margin-bottom:10px; }
+  p { margin-bottom:18px; }
+  ul, ol { margin:0 0 20px 24px; }
+  li { margin-bottom:10px; }
+  ul li::marker { color:var(--tq); }
+  ol li::marker { color:var(--teal); font-weight:bold; }
+  strong { color:var(--ink); }
+  a { color:var(--sea); font-weight:bold; }
+  .quote { border:1px solid rgba(26,110,115,.35); border-left:4px solid var(--tq); border-radius:4px 16px 16px 4px; background:rgba(255,255,255,.85); padding:14px 22px; font-style:italic; color:#26403f; margin:14px 0 18px; }
+  .card { padding:22px 26px 8px; margin:0 0 16px; border:1px solid rgba(26,110,115,.35); border-radius:18px; background:rgba(255,255,255,.85); }
+  .card.general { border:1.5px solid var(--tq); background:linear-gradient(160deg,rgba(207,236,232,.98),rgba(238,249,247,.98)); box-shadow:0 0 0 4px rgba(26,110,115,.12); }
+  .card.seg { border-color:rgba(26,110,115,.45); background:rgba(227,243,240,.9); }
+  .tiers { display:flex; gap:16px; flex-wrap:wrap; margin:6px 0 22px; }
+  .tier { flex:1; min-width:250px; padding:20px 22px 6px; border:1px solid rgba(26,110,115,.4); border-radius:18px; background:rgba(227,243,240,.9); }
+  .tier .t { font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:25px; color:var(--sea); line-height:1.2; margin-bottom:8px; }
+  .price { display:inline-block; margin:0 0 12px; padding:4px 14px; font:700 16px/1.3 Arial,Helvetica,sans-serif; color:var(--gold-deep); border:1px solid var(--gold); border-radius:12px; background:rgba(244,197,66,.16); }
+  .stack { margin:8px 0 24px; border:1.5px solid var(--tq); border-radius:20px; background:linear-gradient(160deg,rgba(207,236,232,.98),rgba(240,250,248,.98)); box-shadow:0 0 0 4px rgba(26,110,115,.12); overflow:hidden; }
+  .stack table { width:100%; border-collapse:collapse; font-size:16px; line-height:1.45; }
+  .stack th { text-align:left; padding:14px 16px; font:700 12px/1.3 Arial,Helvetica,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--tq); border-bottom:1px solid var(--line); }
+  .stack td { padding:13px 16px; vertical-align:top; border-bottom:1px solid rgba(26,110,115,.25); }
+  .stack td.pr, .stack th:last-child { text-align:right; white-space:nowrap; }
+  .stack td.pr { font:700 15px/1.45 Arial,Helvetica,sans-serif; color:var(--tq); }
+  .stack-sum { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:16px 18px; background:rgba(255,255,255,.7); }
+  .stack-sum span { display:block; font:700 12px/1.3 Arial,Helvetica,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#4a5450; margin-bottom:4px; }
+  .stack-sum b { font:700 24px/1.2 Arial,Helvetica,sans-serif; color:var(--sea); }
+  .stack-sum b.old { color:#7d8885; text-decoration:line-through; text-decoration-color:var(--gold-2); }
+  .stack-sum .pay { text-align:right; }
+  @media (max-width:600px){ .stack table, .stack thead, .stack tbody, .stack tr, .stack td { display:block; } .stack thead { display:none; } .stack tr { padding:10px 14px; border-bottom:1px solid rgba(26,110,115,.25); } .stack td { border:none; padding:3px 0; } .stack td.pr { text-align:left; } }
+  .afisha { margin:26px 0 10px; text-align:center; }
+  .afisha img { max-width:100%; border-radius:12px; border:1px solid var(--gold); box-shadow:0 8px 30px rgba(11,79,90,.16); }
+  .afisha-row { display:flex; gap:14px; justify-content:center; align-items:flex-start; flex-wrap:wrap; margin:26px 0 10px; }
+  .afisha-row img { width:31%; min-width:150px; border-radius:12px; border:1px solid var(--gold); box-shadow:0 8px 30px rgba(11,79,90,.16); }
+  .cap { font-size:14px; color:#5b7a7a; font-family:Arial,Helvetica,sans-serif; text-align:center; margin-bottom:30px; }
+  .review { margin:18px 0 30px; text-align:center; }
+  .review img { max-width:420px; width:100%; border-radius:10px; border:1px solid var(--gold); box-shadow:0 6px 20px rgba(11,79,90,.12); }
+  .review-row { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:18px 0 30px; }
+  .review-row img { width:48%; min-width:200px; max-width:340px; border-radius:10px; border:1px solid var(--gold); box-shadow:0 6px 20px rgba(11,79,90,.12); }
+  .cta { margin-top:56px; padding:38px 32px 30px; text-align:center; border:1.5px solid var(--gold); border-radius:24px; background:linear-gradient(135deg,#0e5a68 0%,#1a6e73 55%,#2a9a98 100%); color:#f1fbf9; box-shadow:inset 0 0 0 3px rgba(244,197,66,.4), 0 12px 34px rgba(11,79,90,.2); }
+  .cta h2 { margin:0 0 18px; color:#fff; }
+  .cta p, .cta strong { color:#f1fbf9; }
+  .cta h2:after { margin:10px auto 0; }
+  .cta a.btn { display:inline-block; background:linear-gradient(90deg,var(--gold-2),var(--gold)); color:var(--ink); text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-weight:bold; font-size:17px; padding:16px 40px; border-radius:40px; margin-top:12px; box-shadow:0 6px 18px rgba(138,100,20,.25); }
+  .links { margin-top:30px; font-size:14px; line-height:1.7; font-family:Arial,Helvetica,sans-serif; color:#3f5b5c; }
+  .sig { margin-top:30px; font-style:italic; color:#3f5b5c; }
+  @media (max-width:600px){ h1{font-size:29px;} h2{font-size:26px;} body{font-size:17px;} .afisha-row img{width:47%;} .hero{padding:24px 20px 20px;} }
+
+  .hero { background:linear-gradient(135deg,#dff3ef 0%,#eaf8f4 55%,#f3f9e8 100%); border:1px solid rgba(26,110,115,.45); box-shadow:inset 0 0 0 4px rgba(255,255,255,.7), 0 10px 30px rgba(11,79,90,.10); }
+  .brand { color:var(--gold-deep); }
+  h1 { color:var(--night); }
+  .byline { color:var(--tq); }
+  .when { color:var(--gold-deep); background:rgba(255,255,255,.75); }
+  .cta { background:linear-gradient(135deg,#dff3ef 0%,#eaf8f4 55%,#f3f9e8 100%); color:#1f2f2e; border:1.5px solid var(--tq); box-shadow:inset 0 0 0 4px rgba(255,255,255,.7), 0 0 0 5px rgba(26,110,115,.12); }
+  .cta h2 { color:var(--night); }
+  .cta p, .cta strong { color:#1f2f2e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><div class="brand">Колесо Баланса</div><h1>Организатор онлайн-конференций нашла новый способ, как эксперту получать новых клиентов каждый месяц</h1><div class="byline">Анна Плаксина — продюсер экспертов (школа продюсирования Николая Картози)</div><div class="when">23 декабря 2026 · онлайн-конференция «Год в балансе»</div></div>
+
+  <p class="sub">Про выступления «для охвата», ловушку разового гостя и конференцию 23 декабря. Что входит, сколько стоит, чего я не обещаю.</p>
+
+  <p>Здравствуйте!</p>
+
+  <p>Меня зовут Анна Плаксина. Я организую онлайн-конференции «Колесо Баланса». Прошло пять конференций, выступили больше сорока экспертов. Следующая, «Год в балансе», пройдёт 23 декабря.</p>
+
+  <p>Пишу психологам, коучам, нутрициологам, финансистам, профориентологам и руководителям центров. Ниже: что я предлагаю, сколько это стоит и кому это не подойдёт.</p>
+
+  <h2>Вас снова зовут выступить</h2>
+
+  <p>Вас опять зовут выступить для охвата.<br>
+  Бесплатно вы уже выступали. Толку ноль.<br>
+  На каждое новое приглашение у вас один вопрос: стоит соглашаться или это очередной развод?</p>
+
+  <p>Вы готовились к чужому эфиру, звали знакомых, отменяли консультации под дату. Потом смотрели на пустую личку.</p>
+
+  <p>Эксперты говорят об этом так. Слова их, я ничего не меняла:</p>
+
+  <div class="quote">«Я сильный практик, но обо мне не знают»</div>
+
+  <div class="quote">«Спикерский рынок в 2026 — это уже не "вышел, рассказал, собрал заявки", а скорее как театральный вуз, 150 человек на место»</div>
+
+  <div class="quote">«Ты выступил и не понял: почему нет ни одной заявки даже на консультацию?»</div>
+
+  <div class="quote">«Если у вас сто подписчиков — марафон соберёт трёх человек, из которых ноль станут клиентами»</div>
+
+  <div class="quote">«Я правильно поняла: Вы предлагаете мне поработать, и за это заплатить Вам самой??»</div>
+
+  <p>Последняя цитата про деньги. К ней вернусь ниже.</p>
+
+  <h2>Ловушка разового гостя</h2>
+
+  <p>Вы выходите на чужую площадку один раз. Платите временем, иногда деньгами. Вам дают пять минут среди десятка других спикеров. Люди слушают, благодарят и через два дня забывают. На следующий эфир снова приходится искать, куда попроситься.</p>
+
+  <p>Я называю это <strong>ловушкой разового гостя</strong>. Вас никто не представил заранее. После эфира с вами никто не связан. Правила задаёт хозяин площадки. Людей в зале много, но они видят вас впервые и ничего у вас не покупают.</p>
+
+  <p>Выступаете вы хорошо. Виноват формат.</p>
+
+  <p>Проверьте на себе. Вспомните пятерых последних клиентов. Посчитайте, скольких привёл знакомый, коллега или другой клиент. Я спросила своих спикеров, почему они пришли выступать. Почти все ответили одинаково: позвал знакомый эксперт. Ваши клиенты решают так же. Они идут к тем, кому доверяют.</p>
+
+  <h2>Как устроена конференция</h2>
+
+  <p>Несколько экспертов из разных сфер выходят на одну онлайн-конференцию. Каждый зовёт своих людей. Каждый выступает перед людьми остальных. Человека привёл тот, кому он верит, и это доверие переходит на всех, кто выступает рядом. Я называю это <strong>кругом доверия</strong>.</p>
+
+  <p>За неделю до эфира подписчики канала знакомятся с каждым экспертом: пост-знакомство, ваша история, ваша тема. К эфиру люди знают вас по имени. Хвалить себя со сцены не нужно.</p>
+
+  <h2>Приглашаю выступить 23 декабря</h2>
+
+  <p>Онлайн-конференция «Год в балансе», 23 декабря 2026. Выступают десять экспертов. Пять уже подтвердили участие, пять выступлений свободны. Заявки принимаю до 12 декабря включительно.</p>
+
+  <p>Что вы получаете:</p>
+
+  <ul>
+  <li><strong>30 минут вашего эфира.</strong></li>
+  <li><strong>Знакомство до эфира.</strong> Пост-знакомство о вас на канале за неделю до конференции. Тексты и визитку готовим мы. От вас пара дней на правки.</li>
+  <li><strong>Общая группа спикеров.</strong> С коллегами вы знакомитесь до эфира и можете договориться о взаимных рекомендациях.</li>
+  <li><strong>Запись.</strong> Её пять дней продвигают отдельным видео на канале. Визитка и запись остаются в клубе для подписчиков.</li>
+  <li><strong>Видеоклипы</strong> из вашего выступления. Файлы остаются у вас.</li>
+</ul>
+
+  <p>Два формата участия:</p>
+
+  <div class="tiers"><div class="tier"><div class="t">«Эксперт»</div><span class="price">8 000 ₽</span><p>Вы публикуете у себя три готовых поста о выступлении. Тексты пишем мы. Запись продвигается пять дней, клипов три.</p></div><div class="tier"><div class="t">«Премиум»</div><span class="price">15 000 ₽</span><p>Постов у себя нет. Запись продвигается семь дней, клипов шесть с датами выхода. Конспект выступления и первый выбор времени в программе. Подходит, если мало времени на публикации.</p></div></div>
+
+  <p>Цена фиксируется в момент оплаты. Вы можете сделать предоплату 50%. Полная оплата — за неделю до выступления. Так ваше выступление закреплено, а расписание конференции держится. Если оплаты нет, мне приходится снимать спикера и срочно искать замену.</p>
+
+  <h2>Что вы получаете за 8 000 ₽</h2>
+
+  <p>Конференция — социальный проект. Перед каждой конференцией покупается реклама. Вам она ничего не стоит.</p>
+
+  <p>Весь проект веду я лично. Лично говорю с каждым экспертом: отвечаю в личных сообщениях, разбираю вашу тему, помогаю с текстом и выступлением, остаюсь на связи до эфира и после него. Это главное, и этого за меня никто не делает.</p>
+
+  <p>Всё остальное делает команда: приглашает аудиторию, записывает и нарезает клипы, публикует, поддерживает. Вам ничего из этого делать не нужно. На эту работу уходят взносы участников.</p>
+
+  <p>Ниже список: кто что делает, что получаете вы и сколько стоила бы такая работа по отдельности. Цены в правой колонке — рыночные ориентиры, точка для сравнения.</p>
+
+  <div class="stack"><table><thead><tr><th>Кто что делает</th><th>Что получаете вы</th><th>Отдельно стоило бы</th></tr></thead><tbody><tr><td>Анна лично ведёт вас от приглашения до эфира, готовит выступление, на связи в чате</td><td>30 минут эфира перед новой аудиторией и запись</td><td class="pr">25 000 ₽</td></tr><tr><td>Команда пишет текст-знакомство и делает визитку</td><td>Текст о вас и визитка</td><td class="pr">12 000 ₽</td></tr><tr><td>Команда делает три слайда в стиле конференции</td><td>Три слайда для выступления</td><td class="pr">6 000 ₽</td></tr><tr><td>Перед конференцией покупается реклама, команда анонсирует и знакомит подписчиков с вами за неделю до эфира</td><td>Анонсы и знакомство с аудиторией</td><td class="pr">15 000 ₽</td></tr><tr><td>Команда записывает, монтирует и публикует клипы</td><td>Три видеоклипа, файлы остаются у вас</td><td class="pr">12 000 ₽</td></tr><tr><td>Команда принимает вас в бесплатный клуб экспертов, запись остаётся там</td><td>Запись и визитка в клубе</td><td class="pr">5 000 ₽</td></tr></tbody></table><div class="stack-sum"><div><span>Всё вместе по ориентирам</span><b class="old">75 000 ₽</b></div><div class="pay"><span>Вы платите</span><b>8 000 ₽</b></div></div></div>
+
+  <p>Реклама покупается перед каждой конференцией. Канал живой: около 600 человек, посты собирают 100–213 просмотров. Тысяч зрителей мы не обещаем.</p>
+
+  <p>Если ваша консультация стоит от 8 000 ₽, одного нового клиента хватает, чтобы окупить участие. Клиента я не гарантирую.</p>
+
+  <p>«Премиум» за 15 000 ₽ считается так же. К «Эксперту» добавляются шесть клипов с графиком выхода, конспект выступления, первый выбор времени в программе и Mini App. По тем же ориентирам всё вместе стоит 170 000 ₽.</p>
+
+  <h2>Если канал пустой: «Выход в публичность»</h2>
+
+  <p>Для тех, у кого канал пустой или заброшен, нет понятной фразы о себе и страшно выходить в эфир. 30 дней личной работы со мной один на один. Стоит <strong>60 000 ₽</strong>, оплата двумя частями: 30 000 + 30 000. Выступление «Премиум» на конференции уже входит в цену. В потоке три участника. У «Выхода в публичность» есть возврат. Если в течение семи дней после первой встречи поймёте, что вам это не подходит, верну всё, что вы заплатили, без вопросов.</p>
+
+  <p>Пять частей:</p>
+
+  <ol>
+  <li><strong>Распаковка.</strong> Личная встреча: разбираем ваш путь, запросы клиентов, чем вы работаете иначе. Первые тексты на пятый рабочий день, до двух кругов правок.</li>
+  <li><strong>Позиционирование.</strong> Кто вы, кому помогаете, с какой ситуацией к вам приходят. Одна ясная фраза о себе вместо списка регалий.</li>
+  <li><strong>Публичный образ.</strong> Пост-знакомство, описание канала, закреплённый пост, визитка, три слайда, десять постов и десять картинок к ним.</li>
+  <li><strong>Выход к людям.</strong> Тема и сценарий выступления, личный прогон на 60 минут, ваш эфир на «Колесе Баланса».</li>
+  <li><strong>Продление выступления.</strong> Из эфира делаем шесть-восемь коротких видео и план на следующие 30 дней.</li>
+</ol>
+
+  <h2>Что обещаю и чего нет</h2>
+
+  <p>Обещаю, что вы выйдете к людям, которых привели эксперты, которым они доверяют. Запись остаётся и продвигается.</p>
+
+  <p>Охват, число заявок и доход я не обещаю. Результат зависит от вашей темы и вашего выступления.</p>
+
+  <p>Цифры канала: около 600 человек в Telegram, Max и ВКонтакте. Посты в Telegram собирают от 100 до 213 просмотров. Это тёплая аудитория, подписанная ради выступлений экспертов. Тысяч зрителей не будет. Загляните в <a href="https://t.me/kolesoresursa" target="_blank" rel="noopener">канал</a>, цифры видны каждому.</p>
+
+  <div class="afisha"><img src="../proof/telegram-views-261118.jpg" alt="Скрин канала Колесо Баланса в Telegram: у постов по 213 просмотров"></div><div class="cap">Скрин канала: у обычных постов по 213 просмотров</div>
+
+  <h2>Что было у других</h2>
+
+  <p>Пять конференций, больше сорока экспертов. Проект веду я лично.</p>
+
+  <div class="afisha"><img src="../ekspertam/img/afisha-7okt.jpg" alt="Афиша конференции «Просто о сложном», 7 октября"></div><div class="afisha-row"><img src="../ekspertam/img/afisha-22jul.jpg" alt="«Человек в ресурсе», 22 июля"><img src="../ekspertam/img/afisha-19avg.jpg" alt="«Архитектура жизни», 19 августа"><img src="../ekspertam/img/afisha-programma.jpg" alt="Программа дня конференции"></div><div class="cap">Афиши прошлых конференций «Колесо Баланса»</div>
+
+  <p>Результаты у всех разные. Привожу как есть.</p>
+
+  <p><strong>Оксана Тимофеева, профориентолог.</strong> После эфира к ней пришли двое на платную консультацию. Она написала мне:</p>
+
+  <div class="quote">«Конференция на всех этапах организована очень профессионально. Команда во главе с Анной оказывала тёплую поддержку с момента подготовки к выступлению. Благодарю за возможности профессионального и личностного роста».</div>
+
+  <p><strong>Алёна Черуканова, проводник энергии, писатель.</strong> После октябрьской конференции:</p>
+
+  <div class="quote">«Несмотря на небольшой приход на канал, всего пара человек, но девушка зашла ко мне в клуб. Это очень приятно. Спасибо большое за то, что вы с командой делаете!»</div>
+
+  <div class="review"><img src="../ekspertam/img/review-cherukanova.jpg" alt="Отзыв Алёны Черукановой, скриншот из группы экспертов"></div><div class="cap">Оригинал отзыва из группы спикеров</div>
+
+  <p><strong>Одна из участниц</strong> (имя не называю, не все любят публичность). На конференцию пришли всего два подписчика. Девушка прочитала пост-знакомство спикера, узнала свою ситуацию и написала ему. Она зашла к нему в личное сопровождение за 150 000 ₽. Это чек его собственной услуги. Выступление на конференции стоит иначе, и такого же результата я не обещаю.</p>
+
+  <p><strong>Наталья Павленко</strong> о том, как ей выступалось:</p>
+
+  <div class="quote">«Выступать онлайн перед широкой аудиторией — всегда немного волнительно, но благодаря организации и поддержке Анны я чувствовала себя очень комфортно. Было ощущение, что ты не остаёшься один на один с экраном и аудиторией — рядом есть человек, который поддерживает, помогает и создаёт спокойную, доброжелательную атмосферу».</div>
+
+  <p>У кого-то клиент на 150 000 ₽, у кого-то двое на консультацию, у кого-то новая участница клуба. Во всех случаях человека привёл тот, кому он верит.</p>
+
+  <p><strong>Ещё отзывы спикеров, оригиналы сообщений из нашей группы:</strong></p>
+
+  <div class="review-row"><img src="../ekspertam/img/review-mamporiya1.jpg" alt="Отзыв Елены Мампории"><img src="../ekspertam/img/review-mamporiya2.jpg" alt="Елена Мампория о подписке зрителей"></div><div class="review-row"><img src="../ekspertam/img/review-timofeeva.jpg" alt="Отзыв Аллы Тимофеевой"><img src="../ekspertam/img/review-rodina.jpg" alt="Отзыв Ларисы Родиной"></div><div class="review"><img src="../ekspertam/img/review-collage.jpg" alt="Отзывы спикеров, коллаж сообщений"></div>
+
+  <h2>Найдите свою ситуацию</h2>
+
+  <div class="segs"><div class="card seg"><h3>У вас есть клиенты по знакомству, в интернете вас не видно</h3><p>Канал пустой или заброшен. Подписчики — друзья и бывшие клиенты. Одной фразой о себе вы не скажете. Начните с «Выхода в публичность» или с выступления «Эксперт». Большая аудитория не нужна: вы выступаете перед людьми других экспертов. С темой поможем.</p></div><div class="card seg"><h3>Вы ведёте соцсети и уже выступали, клиенты идут то густо, то пусто</h3><p>После чужих эфиров вас благодарят и забывают через два дня. Здесь люди знакомятся с вами за неделю до эфира. Берите «Эксперт» или «Премиум», смотря сколько времени у вас на посты.</p></div><div class="card seg"><h3>Одного выступления вам мало, вы устали проситься на чужие эфиры</h3><p>Есть отдельная работа: собрать вашу площадку, свой эфир и клуб, куда приходят зрители и приглашённые вами спикеры. Занимает от месяца до полутора, раз в неделю созвон, начинаем со стратегсессии. Условия обсуждаю в личном чате. Одно обещаю твёрдо: конференция на вашей площадке из пяти экспертов состоится.</p></div></div>
+
+  <h2>Что мне отвечают, и что я отвечаю</h2>
+
+  <div class="faq"><div class="card general"><h3>«Мне тут за это платят». «За 8 т не готова. И даже за тыщу)))) уже всё это проходила»</h3><p>Если вам платят гонорар за выступление, берите. На моей конференции гонорара нет. Это другая модель. Отговаривать вас от платных выступлений я не буду.</p><p>Сравните одно. После выступления с гонораром у вас остаются деньги за час работы. Здесь платное выступление даёт то, что остаётся после эфира: знакомство с людьми до него, запись, клипы, визитка в клубе. Кому-то это стоит денег, кому-то нет. Если ваш час стоит дороже и приводит клиентов, я вам не нужна. Так и скажу.</p><p>Вы уже оплачивали выступления на других площадках и получили пять минут в потоке, мёртвый чат и зал из таких же спикеров. Тогда вы правы. У меня 30 минут, а выше написано, откуда берутся люди и сколько их. Если не готовы ни за 8 тысяч, ни за тысячу, уговаривать не буду. Если у вас большая своя аудитория и вы приведёте её, напишите. Условия обсудим отдельно, заранее ничего не обещаю.</p></div>
+<div class="card"><h3>«Почему я должна платить, если я и есть контент?»</h3><p>Вы платите за всё вокруг выступления: анонсы, пост-знакомство, запись и её продвижение, клуб, где она хранится. Статус «спикер» я не продаю.</p></div>
+<div class="card"><h3>«Кто ещё выступает на конференции?»</h3><p>Десять экспертов из разных сфер: психологи, коучи, нутрициологи, финансисты и другие. Вы выступаете рядом с ними, и вас видят люди каждого из них.</p></div>
+<div class="card"><h3>«Кто будет смотреть?»</h3><p>Зрителей приводят сами эксперты: каждый зовёт тех, кто его знает. Плюс подписчики канала, около 600 человек. Посты смотрят 100–213 человек. Тысяч зрителей мы не обещаем.</p></div>
+<div class="card"><h3>«Что происходит до выступления и после него?»</h3><p>За неделю до эфира подписчики знакомятся с вами по посту-знакомству, а вы знакомитесь с другими спикерами в общей группе. После эфира запись продвигается на канале отдельным видео: пять дней на «Эксперте», семь на «Премиуме». Клипы выходят в соцсетях. Визитка и запись остаются в клубе.</p></div>
+<div class="card"><h3>«Выступлю, а никто не купит. Солью 8 000 / 15 000 / 60 000 ₽»</h3><p>Число заявок я обещать не могу. Выше есть реальные небольшие случаи. Для «Выхода в публичность» действует отдельное правило: если в течение семи дней после первой встречи поймёте, что вам это не подходит, верну всю сумму без вопросов.</p></div>
+<div class="card"><h3>«Я не организатор, я специалист»</h3><p>Организатором становиться не нужно. Три поста о вашем выступлении пишем мы. Над своей площадкой работаем вместе: текст онбординга клуба и план закупа рекламы делает моя команда. От вас созвоны, эфир и шаги между встречами.</p></div>
+<div class="card"><h3>«Это очередной рекламный текст»</h3><p>Я писала так, как объяснила бы по телефону: что входит, сколько длится, сколько стоит. Что-то осталось непонятным, спросите.</p></div>
+<div class="card"><h3>«Сейчас не тяну по бюджету, не до этого»</h3><p>Вы можете сделать предоплату 50%. Полная оплата — за неделю до выступления. «Выход в публичность» оплачивается двумя частями по 30 000 ₽.</p></div>
+<div class="card"><h3>«Чем это отличается от «Выхода в публичность» и от выступления за 8 000 ₽?»</h3><p>Выступление «Эксперт» или «Премиум»: один эфир, вы приходите со своей темой. «Выход в публичность»: 30 дней, сначала собираем вас, канал и тексты, потом ваш эфир. Своя площадка: у вас уже есть канал и опыт выступлений, вы хотите собрать свой эфир и клуб. Не знаете, какой вариант ваш? Напишите, подскажу.</p></div></div>
+
+  <h2>Кому это не подойдёт</h2>
+
+  <p>Эта конференция вам не подойдёт, если:</p>
+
+  <ul>
+  <li>вы хотите сцену и запись бесплатно и не готовы разместить у себя даже три поста;</li>
+  <li>вы ждёте, что за 8 000 или 60 000 ₽ организатор приведёт готовых покупателей, а готовиться и отвечать людям вы не планируете;</li>
+  <li>вам нужен гонорар за выход, например 50 000 ₽ за час. У вас другая модель, и она рабочая;</li>
+  <li>вы продаёте «всё для всех» и не готовы описать, какой ситуации клиента помогаете.</li>
+</ul>
+
+  <div class="cta">
+  <h2>Напишите мне, если хотите выступить 23 декабря</h2>
+  <p>«Год в балансе», 23 декабря 2026. Выступают десять экспертов, пять уже подтвердили участие. Заявки принимаю до 12 декабря включительно.</p>
+  <p>Напишите мне в Telegram одно слово: <strong>«Хочу»</strong>. Отвечу лично: расскажу условия, подскажу подходящий вариант, и решим, подходит ли вам эта дата.</p>
+  <a class="btn" href="https://t.me/m/VXb5bFuIOTFi">Написать в Telegram</a>
+</div>
+
+  <p class="links"><strong>Наши каналы:</strong><br><a href="https://t.me/kolesoresursa" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.ru/club240021998" target="_blank" rel="noopener">ВКонтакте</a> · <a href="https://max.ru/channel_Koleso_balansa" target="_blank" rel="noopener">Max</a> · <a href="https://rutube.ru/channel/60144988/" target="_blank" rel="noopener">RuTube</a> · <a href="https://youtube.com/channel/UCxKO2OtOhXPYa0XA3erdeVw" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/koleso__balansa/" target="_blank" rel="noopener">Instagram</a></p>
+<p class="sig">С теплом,<br>Анна Плаксина,<br>организатор онлайн-конференций «Колесо Баланса»,<br>номинант премии «Выше только звезды»</p>
+</div>
+</body>
+</html>
