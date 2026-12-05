@@ -5,39 +5,267 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Почему советы «отдохни» не помогают — Колесо Баланса</title>
 <meta name="description" content="Почему советы «отдохни» не помогают — и при чём тут телефон. Письмо Анны Плаксиной о информационном мусоре и каналах «Колесо Баланса».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --teal:#0e3b38; --gold:#c9a24b; --paper:#fbf9f4; --ink:#22302f; }
+  :root {
+    --teal: #0e3b38;
+    --teal-mid: #1a6e73;
+    --teal-soft: #2a9a98;
+    --gold: #c9a24b;
+    --gold-2: #e0bc5c;
+    --gold-deep: #8a6414;
+    --paper: #f7faf7;
+    --mint: #eaf6f4;
+    --ink: #22302f;
+    --muted: #4a5f5c;
+  }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: Georgia, 'Times New Roman', serif; background:var(--paper); color:var(--ink); line-height:1.75; font-size:18px; }
-  .wrap { max-width:760px; margin:0 auto; padding:48px 22px 80px; }
-  .brand { text-align:center; letter-spacing:.35em; text-transform:uppercase; font-size:12px; color:var(--gold); font-family:Arial,sans-serif; margin-bottom:10px; }
-  h1 { font-size:31px; line-height:1.3; color:var(--teal); margin-bottom:28px; font-weight:normal; }
-  h2 { font-size:25px; color:var(--teal); margin:48px 0 18px; font-weight:normal; border-bottom:1px solid #e3d9c2; padding-bottom:10px; }
-  p { margin-bottom:18px; }
-  ul { margin:0 0 18px 22px; }
-  li { margin-bottom:10px; }
-  strong { color:var(--teal); }
-  .quote { border-left:3px solid var(--gold); padding:6px 0 6px 20px; font-style:italic; color:#4a5450; margin:14px 0 22px; }
-  .quote-author { font-style:normal; font-family:Arial,sans-serif; font-size:14px; color:#8a8578; margin-top:6px; }
-  .cta { background:var(--teal); color:#f3efe4; border-radius:14px; padding:36px 30px; margin:40px 0 8px; text-align:center; }
-  .cta h2 { color:#fff; border:none; margin:0 0 16px; padding:0; }
-  .cta strong { color:var(--gold); }
-  .cta a.btn { display:inline-block; background:var(--gold); color:#102b28; text-decoration:none; font-family:Arial,sans-serif; font-weight:bold; font-size:17px; padding:15px 38px; border-radius:40px; margin:8px 6px 0; }
-  .cta a { color:inherit; }
-  .cta p { margin-bottom:12px; }
-  .cta .links-line { margin-top:18px; font-family:Arial,sans-serif; font-size:15px; line-height:1.7; }
-  .cta .links-line a { color:var(--gold); font-weight:bold; text-underline-offset:3px; }
-  .sig { margin-top:40px; font-style:italic; color:#4a5450; }
-  .channels { margin-top:28px; font-size:14px; line-height:1.7; opacity:.9; }
-  .channels a { color:var(--teal); }
-  @media (max-width:600px){ h1{font-size:25px;} body{font-size:17px;} .cta a.btn{display:block; margin:10px 0 0;} }
+  html { background: var(--mint); color-scheme: light; }
+  html, body { overflow-x: hidden; }
+  body {
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 18px;
+    position: relative;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(42,154,152,.18), transparent 34%),
+      radial-gradient(circle at 0% 28%, rgba(201,162,75,.10), transparent 28%),
+      linear-gradient(180deg, #eaf6f4 0%, #dceeea 48%, #f4f8f2 100%);
+  }
+  body:before, body:after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  body:before {
+    width: 420px; height: 420px; right: -190px; top: -110px;
+    border: 1px solid rgba(201,162,75,.42);
+    box-shadow: 0 0 0 20px rgba(201,162,75,.07), 0 0 0 40px rgba(14,59,56,.05);
+  }
+  body:after {
+    width: 300px; height: 300px; left: -230px; top: 980px;
+    border: 1px solid rgba(26,110,115,.28);
+  }
+  .wrap { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 40px 22px 80px; }
+
+  .hero {
+    padding: 30px 32px 26px;
+    border: 1px solid rgba(14,59,56,.28);
+    border-radius: 22px;
+    background: linear-gradient(135deg, #dff3ef 0%, #eaf8f4 55%, #f5f9ea 100%);
+    box-shadow: inset 0 0 0 4px rgba(255,255,255,.72), 0 10px 30px rgba(14,59,56,.08);
+    margin-bottom: 22px;
+    animation: rise .7s ease both;
+  }
+  .brand {
+    font: 700 12px/1 Arial, Helvetica, sans-serif;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(30px, 5vw, 40px);
+    line-height: 1.15;
+    color: var(--teal);
+    margin: 0;
+  }
+  .sub {
+    font-size: 19px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 18px 4px 30px;
+    animation: rise .8s ease .08s both;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 31px;
+    line-height: 1.2;
+    color: var(--teal);
+    margin: 52px 0 20px;
+  }
+  h2:after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 10px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold-2), var(--teal-mid));
+  }
+
+  p { margin-bottom: 18px; }
+  ul { margin: 0 0 20px 24px; }
+  li { margin-bottom: 10px; }
+  ul li::marker { color: var(--teal-mid); }
+  strong { color: var(--teal); }
+  a { color: var(--teal-mid); font-weight: bold; }
+
+  .quote {
+    border: 1px solid rgba(26,110,115,.28);
+    border-left: 4px solid var(--teal-mid);
+    border-radius: 4px 16px 16px 4px;
+    background: rgba(255,255,255,.88);
+    padding: 14px 22px;
+    font-style: italic;
+    color: #26403f;
+    margin: 14px 0 18px;
+  }
+  .quote p { margin-bottom: 10px; }
+  .quote p:last-child { margin-bottom: 0; }
+  .quote-author {
+    font-style: normal;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #6b7f7c;
+    margin-top: 8px;
+  }
+
+  .stats {
+    margin: 8px 0 22px;
+    padding: 18px 20px 6px;
+    border: 1px solid rgba(26,110,115,.28);
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(207,236,232,.92), rgba(255,255,255,.92));
+    box-shadow: 0 0 0 4px rgba(26,110,115,.08);
+  }
+
+  .afishi-block {
+    margin: 28px 0 8px;
+    padding: 22px 20px 10px;
+    border: 1px solid rgba(26,110,115,.28);
+    border-radius: 20px;
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 8px 28px rgba(14,59,56,.06);
+    animation: rise .85s ease .12s both;
+  }
+  .afishi-block .label {
+    font: 700 12px/1.3 Arial, Helvetica, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .afishi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .afishi figure { margin: 0; }
+  .afishi img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(14,59,56,.12);
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .afishi img:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(14,59,56,.16);
+  }
+  .afishi figcaption {
+    margin-top: 8px;
+    text-align: center;
+    font: 600 12px/1.35 Arial, Helvetica, sans-serif;
+    color: #5b7a7a;
+  }
+  .cap {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #5b7a7a;
+    margin: 14px 0 8px;
+  }
+
+  .cta {
+    margin: 40px 0 8px;
+    padding: 36px 30px 28px;
+    text-align: center;
+    border: 1.5px solid var(--teal-mid);
+    border-radius: 24px;
+    background: linear-gradient(135deg, #dff3ef 0%, #eaf8f4 55%, #f5f9ea 100%);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 4px rgba(255,255,255,.7), 0 0 0 5px rgba(26,110,115,.1);
+    animation: rise .75s ease .16s both;
+  }
+  .cta h2 { margin: 0 0 16px; color: var(--teal); }
+  .cta h2:after { margin: 10px auto 0; }
+  .cta p { margin-bottom: 12px; }
+  .cta strong { color: var(--teal); }
+  .cta a.btn {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--gold-2), var(--gold));
+    color: var(--teal);
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 17px;
+    padding: 15px 34px;
+    border-radius: 40px;
+    margin: 8px 6px 0;
+    box-shadow: 0 6px 16px rgba(138,100,20,.18);
+    transition: transform .25s ease, filter .25s ease;
+  }
+  .cta a.btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .cta .links-line {
+    margin-top: 18px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .cta .links-line a {
+    color: var(--gold-deep);
+    font-weight: bold;
+    text-underline-offset: 3px;
+  }
+
+  .channels {
+    margin-top: 28px;
+    font-size: 14px;
+    line-height: 1.7;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--muted);
+  }
+  .channels a { color: var(--teal); }
+  .sig { margin-top: 36px; font-style: italic; color: var(--muted); }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 28px; }
+    h2 { font-size: 26px; }
+    body { font-size: 17px; }
+    .hero { padding: 24px 20px 20px; }
+    .afishi { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cta a.btn { display: block; margin: 10px 0 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero, .sub, .afishi-block, .cta, .afishi img { animation: none; transition: none; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand">Колесо Баланса</div>
+  <div class="hero">
+    <div class="brand">Колесо Баланса</div>
+    <h1>Почему советы «отдохни» не помогают — и при чём тут телефон</h1>
+  </div>
 
-  <h1>Почему советы «отдохни» не помогают — и при чём тут телефон</h1>
+  <p class="sub">Письмо Анны Плаксиной о усталости, информационном мусоре и одном месте, где можно найти своего специалиста</p>
 
   <p>Здравствуйте! Меня зовут Анна Плаксина.</p>
 
@@ -96,7 +324,9 @@
 
   <h2>Посмотрите, что показывают исследования</h2>
 
-  <p>Бодрыми по утрам просыпаются лишь <strong>36%</strong> россиян — сон есть, сил нет. По данным ВЦИОМ за осень 2025 года, <strong>40% женщин</strong> чувствуют усталость <strong>каждый день или почти каждый день</strong> (среди мужчин — 35%). По Росстату (бюджет времени 2024), женщины тратят на готовку, уборку и стирку в среднем <strong>2 часа 47 минут в день</strong> — почти втрое больше мужчин: «вторая смена» бьёт сильнее, но усталость и перегруз — общая картина.</p>
+  <div class="stats">
+    <p>Бодрыми по утрам просыпаются лишь <strong>36%</strong> россиян — сон есть, сил нет. По данным ВЦИОМ за осень 2025 года, <strong>40% женщин</strong> чувствуют усталость <strong>каждый день или почти каждый день</strong> (среди мужчин — 35%). По Росстату (бюджет времени 2024), женщины тратят на готовку, уборку и стирку в среднем <strong>2 часа 47 минут в день</strong> — почти втрое больше мужчин: «вторая смена» бьёт сильнее, но усталость и перегруз — общая картина.</p>
+  </div>
 
   <p>Что вы делаете в ответ? Сохраняете пост «на потом». Бегаете по всему интернету: ещё один канал, ещё один ролик, ещё один «бесплатный» вебинар. Подписываетесь снова. Советов в избранном уже больше ста — а в жизнь не перешло ни одного. А в смартфоне в целом у людей уходит порядка <strong>четырёх с лишним часов в день</strong>. Очень много времени, но беготня по советам всё равно безрезультатна. Вы вроде всё знаете, но сил не прибавляется. Советы типа «отдохни» и «выспись» уже не работают и не цепляют.</p>
 
@@ -127,6 +357,29 @@
   <p>Вы можете прийти всего в одно место — это наши каналы «Колеса Баланса». На них вы можете посмотреть живые эфиры и найти своего специалиста. И всё это без марафонов на пять часов, без давления купить курс со сцены и без новой гонки по вкладкам в телефоне и в интернете.</p>
 
   <p>Как у нас всё устроено, расскажу ниже. А простой шаг в конце: подписаться на наши каналы (выберите ту соцсеть, где вам удобнее), где все эти специалисты уже собраны для вас, и прийти на эфир к своему мастеру. Так проще понять, с чего начать, чтобы ваши силы остались с вами.</p>
+
+  <div class="afishi-block">
+    <div class="label">Афиши прошлых конференций</div>
+    <div class="afishi">
+      <figure>
+        <img src="img/afisha-chelovek-v-resurse.jpg" alt="Афиша конференции «Человек в Ресурсе»" loading="lazy">
+        <figcaption>«Человек в Ресурсе»</figcaption>
+      </figure>
+      <figure>
+        <img src="img/afisha-arhitektura-zhizni.jpg" alt="Афиша конференции «Архитектура жизни»" loading="lazy">
+        <figcaption>«Архитектура жизни»</figcaption>
+      </figure>
+      <figure>
+        <img src="img/afisha-tochka-opory.jpg" alt="Афиша конференции «Точка Опоры»" loading="lazy">
+        <figcaption>«Точка Опоры»</figcaption>
+      </figure>
+      <figure>
+        <img src="img/afisha-prosto-o-slozhnom.jpg" alt="Афиша конференции «Просто о Сложном»" loading="lazy">
+        <figcaption>«Просто о Сложном»</figcaption>
+      </figure>
+    </div>
+    <p class="cap">Так выглядели афиши наших прошлых конференций: каждая собирает десять экспертов и свою тему. Расписание ближайших эфиров — в каналах.</p>
+  </div>
 
   <h2>Совет, который держит нас на месте</h2>
 
