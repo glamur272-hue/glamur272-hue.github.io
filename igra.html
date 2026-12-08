@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Насколько вы в ресурсе</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script src="/metrika.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700;800&display=swap">
 <style>
@@ -200,7 +201,7 @@
     var all={tg:['Telegram',LINKS.tg],max:['Max',LINKS.max],vk:['ВКонтакте',LINKS.vk],rt:['RuTube',LINKS.rt],yt:['YouTube',LINKS.yt],ig:['Instagram',LINKS.ig]};
     var order = h==='rutube' ? ['rt','vk','max','tg','yt','ig'] : ['tg','vk','max','rt','yt','ig'];
     return order.map(function(k,idx){
-      return '<a class="'+(idx===0?'cta':'ghost')+'" href="'+all[k][1]+'" target="_blank" rel="noopener">'+all[k][0]+'</a>';
+      return '<a class="'+(idx===0?'cta':'ghost')+'" data-ym-goal="lead_submit" href="'+all[k][1]+'" target="_blank" rel="noopener">'+all[k][0]+'</a>';
     }).join('');
   }
 
@@ -329,7 +330,10 @@
   function go(i){
     if(i<0||i>=TOTAL) return;
     if(i>cur && !canGo(cur)) return;
-    if(i>=RESULT) renderResult();
+    if(i>=RESULT){
+      renderResult();
+      if(window.kbMetrika) window.kbMetrika.goal('test_done');
+    }
     cur=i; render();
   }
   prevB.addEventListener('click',function(){go(cur-1)});
@@ -348,8 +352,12 @@
   view.addEventListener('pointercancel',function(){sx=null});
 
   build();
-  document.getElementById('start').addEventListener('click',function(){go(1)});
+  document.getElementById('start').addEventListener('click',function(){
+    if(window.kbMetrika) window.kbMetrika.goal('test_start');
+    go(1);
+  });
   document.getElementById('again').addEventListener('click',function(){answers=[null,null,null,null,null,null];
+    if(window.kbMetrika){ window.kbMetrika.resetGoal('test_start'); window.kbMetrika.resetGoal('test_done'); }
     document.querySelectorAll('.opt').forEach(function(b){b.setAttribute('aria-pressed','false')}); go(0);});
   track.addEventListener('click',function(e){
     var g=e.target.closest('[data-go]'); if(g){ go(+g.getAttribute('data-go')); return; }
