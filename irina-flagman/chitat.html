@@ -9,24 +9,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --lavender: #b8a4c9;
-      --lavender-deep: #7a668f;
-      --lavender-mist: #ede6f3;
-      --silver: #c5c9d1;
-      --silver-bright: #e8eaef;
-      --ink: #2a2433;
-      --muted: #5c5366;
+      --ink: #032026;
+      --night: #06383f;
+      --sea: #0b4f5a;
+      --teal: #1a6e73;
+      --glint: #55b8ad;
+      --gold: #d4af37;
+      --gold-light: #e4c76a;
+      --cream: #f5f0e1;
+      --mist: #cfe4dc;
+      --muted: #9bb8b2;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: Manrope, sans-serif;
-      color: var(--ink);
+      color: var(--cream);
       background:
-        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(184, 164, 201, 0.45), transparent 55%),
-        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(197, 201, 209, 0.5), transparent 50%),
-        linear-gradient(180deg, #f7f4fa 0%, #eee8f4 40%, #f4f5f8 100%);
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(26, 110, 115, 0.45), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(85, 184, 173, 0.25), transparent 50%),
+        linear-gradient(180deg, #032026 0%, #06383f 45%, #032026 100%);
       line-height: 1.65;
     }
     .wrap {
@@ -35,22 +38,21 @@
       padding: 2.5rem 1.25rem 4rem;
     }
     .note {
-      border: 1px solid rgba(122, 102, 143, 0.25);
-      background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(237, 230, 243, 0.9));
-      box-shadow: 0 12px 40px rgba(122, 102, 143, 0.08);
-      border-radius: 0;
+      border: 1px solid rgba(228, 199, 106, 0.35);
+      background: linear-gradient(135deg, rgba(11, 79, 90, 0.85), rgba(3, 32, 38, 0.9));
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
       padding: 1.25rem 1.35rem;
       margin-bottom: 2rem;
-      color: var(--muted);
+      color: var(--mist);
       font-size: 0.95rem;
     }
-    .note strong { color: var(--lavender-deep); font-weight: 600; }
+    .note strong { color: var(--gold-light); font-weight: 600; }
     h1 {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-weight: 600;
       font-size: clamp(2rem, 5vw, 2.75rem);
       letter-spacing: 0.02em;
-      color: var(--lavender-deep);
+      color: var(--gold-light);
       margin: 0 0 0.75rem;
       line-height: 1.15;
     }
@@ -58,23 +60,20 @@
       font-family: "Cormorant Garamond", Georgia, serif;
       font-weight: 600;
       font-size: 1.45rem;
-      color: var(--lavender-deep);
+      color: var(--glint);
       margin: 2.25rem 0 0.75rem;
       padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--silver);
+      border-bottom: 1px solid rgba(85, 184, 173, 0.35);
     }
     p { margin: 0.7rem 0; }
     .lead { font-size: 1.08rem; }
-    ul {
-      margin: 0.6rem 0 1rem;
-      padding-left: 1.15rem;
-    }
+    ul { margin: 0.6rem 0 1rem; padding-left: 1.15rem; }
     li { margin: 0.35rem 0; }
     ol { padding-left: 1.2rem; }
     .price {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 2rem;
-      color: var(--lavender-deep);
+      color: var(--gold-light);
       margin: 0.5rem 0 1rem;
     }
     .stack {
@@ -86,21 +85,22 @@
     .stack th, .stack td {
       text-align: left;
       padding: 0.55rem 0.4rem;
-      border-bottom: 1px solid var(--silver);
+      border-bottom: 1px solid rgba(85, 184, 173, 0.25);
+      color: var(--cream);
     }
     .stack tr:last-child td {
       font-weight: 600;
-      color: var(--lavender-deep);
+      color: var(--gold-light);
       border-bottom: none;
     }
     .footer-line {
       margin-top: 2.5rem;
       padding-top: 1rem;
-      border-top: 1px solid var(--silver);
+      border-top: 1px solid rgba(85, 184, 173, 0.35);
       font-size: 0.85rem;
       color: var(--muted);
     }
-    a { color: var(--lavender-deep); }
+    a { color: var(--gold-light); }
   </style>
 </head>
 <body>
@@ -222,7 +222,7 @@
     <p>Разбор и условия: <a href="https://koleso-balans.ru/smi/">https://koleso-balans.ru/smi/</a><br />
     Фиксированной цены на странице нет — ее называют в день заявки под вашу ситуацию.</p>
 
-    <p class="footer-line">Черновик · лаванда + серебро в визуале · на сайт не опубликовано</p>
+    <p class="footer-line">Черновик · цвета Колеса (зеленоватый) · на сайт не опубликовано</p>
   </div>
 </body>
 </html>
