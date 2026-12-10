@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колесо Баланса · гости конференции</title>
+<meta name="description" content="Каналы «Колеса Баланса» для гостей конференции. Код гостя KONF17.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #032026;
+  --gold: #d4af37;
+  --gold-light: #e4c76a;
+  --gold-glint: #f6e4a3;
+  --cream: #f5f0e1;
+  --mist: #cfe4dc;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: Manrope, sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 50% 0%, #4a3918 0%, transparent 42%),
+    linear-gradient(160deg, #032026, #06383f 55%, #032026);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+.wrap {
+  width: min(420px, 100%);
+  text-align: center;
+}
+.brand {
+  letter-spacing: .28em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-glint);
+  text-transform: uppercase;
+}
+.brand small {
+  display: block;
+  margin-top: 8px;
+  font-size: 10px;
+  letter-spacing: .42em;
+  color: var(--cream);
+  opacity: .75;
+}
+h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(34px, 8vw, 46px);
+  line-height: 1.05;
+  margin: 28px 0 12px;
+  color: var(--gold-glint);
+}
+.lead {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--mist);
+}
+.code {
+  margin: 0 0 28px;
+  padding: 14px 16px;
+  border: 1px solid rgba(228,199,106,.45);
+  background: rgba(212,175,55,.1);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--cream);
+}
+.code strong {
+  display: block;
+  margin-bottom: 6px;
+  letter-spacing: .2em;
+  color: var(--gold-glint);
+  font-size: 18px;
+}
+.links {
+  display: grid;
+  gap: 12px;
+}
+a.btn {
+  display: block;
+  padding: 18px 20px;
+  border: 1px solid rgba(228,199,106,.45);
+  color: var(--cream);
+  text-decoration: none;
+  letter-spacing: .08em;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s ease;
+  background: rgba(3,32,38,.35);
+}
+a.btn:hover {
+  border-color: var(--gold-glint);
+  background: rgba(212,175,55,.12);
+  transform: translateY(-2px);
+}
+a.btn strong {
+  display: block;
+  color: var(--gold-light);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+.foot {
+  margin-top: 28px;
+  font-size: 12px;
+  color: rgba(207,228,220,.55);
+}
+</style>
+<script src="/metrika.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">Колесо<small>Баланса</small></div>
+    <h1>Гости конференции</h1>
+    <p class="lead">Вы пришли с эфира. Выберите канал — Telegram, Max или ВКонтакте.</p>
+    <div class="code">
+      <strong>KONF17</strong>
+      Ваш код гостя. После подписки напишите его в Telegram — так мы поймём, что вы с конференции, и откроем подарок в клубе.
+    </div>
+    <div class="links">
+      <a class="btn" data-ym-goal="click_cta" href="https://t.me/kolesoresursa" target="_blank" rel="noopener">
+        <strong>Telegram</strong>
+        канал «Колесо Баланса»
+      </a>
+      <a class="btn" data-ym-goal="click_cta" href="https://max.ru/channel_Koleso_balansa" target="_blank" rel="noopener">
+        <strong>Max</strong>
+        канал «Колесо Баланса»
+      </a>
+      <a class="btn" data-ym-goal="click_cta" href="https://vk.ru/club240021998" target="_blank" rel="noopener">
+        <strong>ВКонтакте</strong>
+        канал «Колесо Баланса»
+      </a>
+    </div>
+    <p class="foot">Отдельная страница для конференции · код KONF17</p>
+  </main>
+</body>
+</html>
