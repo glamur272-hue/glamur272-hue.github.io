@@ -34,7 +34,7 @@ progress{width:100%;height:9px;accent-color:var(--sea)}#msg{font-weight:600;marg
 .compact .hero{padding:15px 0 41px}.compact h1{font-size:32px}.compact .hero p,.compact .tag{display:none}.compact svg{opacity:.16}
 article{border-top:1px solid #dedacc;padding-top:14px}article p{white-space:pre-wrap}
 @media(max-width:750px){.wrap{padding:0 14px}.choices{grid-template-columns:1fr;margin:18px 0}.card{padding:15px;gap:6px}.card strong{font-size:22px}.hero{padding:25px 6px 56px}.hero p{font-size:16px}svg{width:320px;right:-147px;top:0;opacity:.29}.top span{font-size:17px}.top small{font-size:10px}.top{padding:16px 0}.primary{flex-grow:1}.compact h1{font-size:25px}body{font-size:17px}#app{border-radius:19px}}
-</style></head>
+</style><style>.guide{padding:18px 22px;background:linear-gradient(110deg,#f6efdb,#e7f4ed);border-radius:16px;margin:18px 0}.guide ol{padding-left:22px;margin-bottom:0}.guide li{padding:5px 0}.guide p{margin:6px 0}.step{color:#006762;font-weight:650}h1{overflow-wrap:anywhere}label{overflow-wrap:anywhere}button{max-width:100%}input[type=checkbox]{width:20px;display:inline;margin:0 10px 0 0;accent-color:#006762}.done{color:#446b64;font-weight:400}.line{white-space:pre-wrap}a{color:#006762}</style></head>
 <body><header><div class="wrap"><div class="top"><small>Колесо Баланса</small><span>Анна Плаксина</span></div>
 <svg viewBox="-250 -250 500 500" fill="none" stroke="currentColor" aria-hidden="true"><circle r="203"/><circle r="211" stroke-dasharray="1 9"/><circle r="111"/><g id="petals" stroke-width=".8"></g><path fill="currentColor" d="M0 -63 Q4 -4 42 0 Q4 4 0 63 Q-4 4 -42 0 Q-4 -4 0 -63"/></svg>
 <div class="hero"><div class="tag">Выход в публичность</div><h1>Личная тетрадь<br><em>эксперта</em></h1><p>Что вы делаете так легко, что даже не считаете это ценным? Давайте найдём в вашем опыте то, за чем к вам приходят люди.</p></div></div></header>
@@ -61,7 +61,15 @@ function result(){return [s.name?.trim(),routes[s.r][0],...questions().flat().ma
 function render(){
 v.replaceChildren();msg('');let i=s.i;document.body.classList.toggle('compact',i>0)
 if(i===0){
-el('small','Подготовка к личной встрече');el('h2','С чего вы хотите начать?')
+let guide=el('div','',v,'guide');el('small','Как мы будем работать',guide)
+el('p','Я Анна Плаксина, ваш продюсер. Эта тетрадь поможет мне подготовить к нашей встрече несколько идей продукта на основе вашего опыта.',guide)
+let list=el('ol','',guide)
+for(let t of ['Выберите одну задачу ниже и откройте тетрадь. В четырёх разделах 11 вопросов. Можно пропустить то, что мы уже обсудили.','Пишите так, как рассказали бы мне за чашкой кофе. Если удобнее говорить, пришлите голосовое в наш чат и назовите номер раздела.','Прерываетесь? Нажмите «Сохранить на устройстве». Возвращайтесь по этой же ссылке в том же браузере.','В конце нажмите «Проверить ответы». Скопируйте их или скачайте TXT и отправьте мне в Telegram. Я увижу ответы только после вашего сообщения.'])el('li',t,list)
+let d=el('details');el('summary','Что будет дальше · пять недель',d)
+el('p','Я прочитаю ответы, уточню детали и подготовлю варианты. На стратегической сессии мы выберем направление и договоримся о первом шаге. Каждую следующую тетрадь я пришлю лично.',d)
+let plan=el('ol','',d);for(let t of ['Выбираем направление и пишем текст знакомства.','Оформляем канал, визитку и материалы на месяц.','Собираем продукт, цену и предложение для клиента.','Готовим посадочную страницу, три слайда и два выступления.','Сверяем материалы и план дальнейшей работы.'])el('li',t,plan)
+el('p','Два выступления пройдут на конференциях «Колеса Баланса» в согласованные даты. После выступлений я передам записи и клипы в личном чате.',d)
+el('h2','С чего вы хотите начать?')
 el('p','Выберите одну задачу. Я изучу ваши ответы и подготовлю варианты для обсуждения на встрече. Можно писать коротко и пропускать вопросы.')
 let cards=el('div','',v,'choices')
 routes.forEach(([t,d],j)=>{let a=b('',()=>{if(j!==s.r){if((s.a[0]||s.a[6])&&!confirm('При смене темы очистятся ответы на два тематических вопроса. Остальные сохранятся. Продолжить?'))return;s.a[0]=s.a[6]='';s.r=j;sync();render()}},cards,'card');a.setAttribute('aria-pressed',j===s.r);el('small',j===s.r?'✓ Выбрано':'0'+(j+1),a);el('strong',t,a);el('span',d,a)})
