@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три вопроса о вашей экспертности · Колесо Баланса</title>
+<style>
+:root{color-scheme:light;font:17px/1.56 system-ui,sans-serif;background:#E1F3F6;color:#11475C}
+*{box-sizing:border-box}body{margin:0}main{max-width:720px;margin:auto;padding:40px 20px 64px}
+h1{font-size:clamp(2.15rem,7vw,3.5rem);line-height:1.08;margin:.35em 0}h2{line-height:1.2}.heading{padding:24px;background:linear-gradient(115deg,#11475C,#176779);color:#fff;border-radius:16px}.heading h1{color:#FFE5AC}.heading p{margin:0}
+video{display:block;width:100%;max-height:64vh;margin:24px 0;background:#172820;border-radius:14px}
+form,section{padding:clamp(16px,5vw,28px);margin-top:24px;background:white;border:1px solid #b9d8e0;border-radius:16px}
+label{display:block;font-weight:650;margin:16px 0 4px}input{width:100%;font:inherit;padding:10px;border:1px solid #497788;border-radius:8px}
+button{margin-top:18px;border:0;border-radius:8px;padding:11px 16px;background:#176779;color:white;font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #99641c;outline-offset:3px}#phrase{font-size:1.2rem;overflow-wrap:anywhere}#status{margin-bottom:0}
+</style>
+</head>
+<body><main>
+<header class="heading"><p>Колесо Баланса · Выход в публичность</p>
+<h1>Три вопроса о вашей экспертности</h1></header>
+<p>Вспомните один конкретный случай, когда ваш опыт помог человеку. После видео ответьте на три вопроса и соберите из ответов фразу для знакомства.</p>
+<video controls playsinline preload="metadata" aria-label="Выступление Анны Плаксиной 18 ноября">
+<source src="expertise-18-11.mp4" type="video/mp4">
+</video>
+<details><summary>Коротко о том, что в видео</summary>
+<p>Ваш опыт — это то, что вы прожили, изучили и освоили. Он становится экспертностью, когда приносит конкретную пользу другому человеку. Чтобы её описать, ответьте на три вопроса ниже.</p>
+</details>
+<form id="exercise">
+<h2>Соберите свою фразу</h2>
+<label for="who">Кому вы помогаете?</label>
+<input id="who" required maxlength="160" placeholder="Например, владельцам небольших кафе">
+<label for="what">Какую проблему решаете?</label>
+<input id="what" required maxlength="160" placeholder="Например, подготовить документы к проверке">
+<label for="how">Каким способом вы это делаете?</label>
+<input id="how" required maxlength="160" placeholder="Например, вместе проверяем документы по списку">
+<button type="submit">Собрать фразу</button>
+</form>
+<section id="result" hidden aria-labelledby="result-title">
+<h2 id="result-title" tabindex="-1">Ваша фраза для знакомства</h2>
+<p id="phrase"></p>
+<p>Произнесите её вслух. Если в разговоре вы сказали бы проще, запишите свой вариант и принесите его на распаковку.</p>
+<button id="copy" type="button">Скопировать фразу</button>
+<p id="status" role="status"></p>
+</section>
+</main>
+<script>
+const form = document.querySelector('#exercise');
+const result = document.querySelector('#result');
+const phrase = document.querySelector('#phrase');
+const status = document.querySelector('#status');
+const fields = ['who', 'what', 'how'].map(id => document.getElementById(id));
+
+form.addEventListener('input', event => {
+  event.target.setCustomValidity('');
+  result.hidden = true;
+  status.textContent = '';
+});
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = fields.map(field => field.value.trim().replace(/[.!?…]+$/u, '').trim());
+  const missing = values.findIndex(value => !value);
+  if (missing !== -1) {
+    fields[missing].setCustomValidity('Ответьте на этот вопрос.');
+    fields[missing].reportValidity();
+    return;
+  }
+  const [who, what, how] = values;
+  const method = how[0].toLocaleUpperCase('ru') + how.slice(1);
+  phrase.textContent = `Я помогаю ${who} ${what}. ${method}.`;
+  result.hidden = false;
+  status.textContent = '';
+  document.querySelector('#result-title').focus();
+});
+
+document.querySelector('#copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(phrase.textContent);
+    status.textContent = 'Фраза скопирована.';
+  } catch {
+    const selection = window.getSelection();
+    selection.selectAllChildren(phrase);
+    status.textContent = 'Фраза выделена. Скопируйте её через меню или клавиатуру.';
+  }
+});
+</script>
+</body>
+</html>
